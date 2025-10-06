@@ -14,6 +14,8 @@ Módulo: Inicializacion Proyecto
 
 --##HU02## : Se realizo la instalacion de git flow
 
+--##HU03## : Se realizo modifico el readme para agregar a ruta para clonar el repositorio y se estilizo el readme
+
 Módulo: Seguridad
 
 
