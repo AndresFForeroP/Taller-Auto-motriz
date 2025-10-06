@@ -3527,11 +3527,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/workspaces/taller/Api/Api.csproj",
+      "projectUniqueName": "/workspaces/Taller-Auto-motriz/Api/Api.csproj",
       "projectName": "Api",
-      "projectPath": "/workspaces/taller/Api/Api.csproj",
+      "projectPath": "/workspaces/Taller-Auto-motriz/Api/Api.csproj",
       "packagesPath": "/home/vscode/.nuget/packages/",
-      "outputPath": "/workspaces/taller/Api/obj/",
+      "outputPath": "/workspaces/Taller-Auto-motriz/Api/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/vscode/.nuget/NuGet/NuGet.Config"
@@ -3546,11 +3546,11 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "/workspaces/taller/Application/Application.csproj": {
-              "projectPath": "/workspaces/taller/Application/Application.csproj"
+            "/workspaces/Taller-Auto-motriz/Application/Application.csproj": {
+              "projectPath": "/workspaces/Taller-Auto-motriz/Application/Application.csproj"
             },
-            "/workspaces/taller/Infrastructure/Infrastructure.csproj": {
-              "projectPath": "/workspaces/taller/Infrastructure/Infrastructure.csproj"
+            "/workspaces/Taller-Auto-motriz/Infrastructure/Infrastructure.csproj": {
+              "projectPath": "/workspaces/Taller-Auto-motriz/Infrastructure/Infrastructure.csproj"
             }
           }
         }

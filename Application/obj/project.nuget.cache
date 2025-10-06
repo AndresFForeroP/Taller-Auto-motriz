@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "2s7YD9Zuv40=",
+  "dgSpecHash": "mEuau1gt0yE=",
   "success": true,
-  "projectFilePath": "/workspaces/taller/Application/Application.csproj",
+  "projectFilePath": "/workspaces/Taller-Auto-motriz/Application/Application.csproj",
   "expectedPackageFiles": [
     "/home/vscode/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
     "/home/vscode/.nuget/packages/fluentvalidation/12.0.0/fluentvalidation.12.0.0.nupkg.sha512",

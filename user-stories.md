@@ -12,6 +12,7 @@ Módulo: Inicializacion Proyecto
    > Microsoft.AspNetCore.OpenApi                             9.0.9       9.0.9   
    > Microsoft.EntityFrameworkCore.Design                     9.0.9       9.0.9 
 
+--##HU02## : Se realizo la instalacion de git flow
 
 Módulo: Seguridad
 
