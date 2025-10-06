@@ -1,0 +1,19 @@
+📘 Historias de Usuario - AutoTallerManager
+
+
+Módulo: Inicializacion Proyecto
+
+--##HU01## : Se realizo la estructura basica del proyecto se instalaron los frameworks de:
+   > AutoMapper                                               12.0.1      12.0.1  
+   > AutoMapper.Extensions.Microsoft.DependencyInjection      12.0.1      12.0.1  
+   > BCrypt.Net-Next                                          4.0.3       4.0.3   
+   > FluentValidation.DependencyInjectionExtensions           12.0.0      12.0.0  
+   > Microsoft.AspNetCore.Authentication.JwtBearer            9.0.9       9.0.9   
+   > Microsoft.AspNetCore.OpenApi                             9.0.9       9.0.9   
+   > Microsoft.EntityFrameworkCore.Design                     9.0.9       9.0.9 
+
+
+Módulo: Seguridad
+
+
+

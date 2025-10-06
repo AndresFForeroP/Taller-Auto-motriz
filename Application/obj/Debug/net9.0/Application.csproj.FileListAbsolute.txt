@@ -1,0 +1,15 @@
+/workspaces/taller/Application/bin/Debug/net9.0/Application.deps.json
+/workspaces/taller/Application/bin/Debug/net9.0/Application.dll
+/workspaces/taller/Application/bin/Debug/net9.0/Application.pdb
+/workspaces/taller/Application/bin/Debug/net9.0/Domain.dll
+/workspaces/taller/Application/bin/Debug/net9.0/Domain.pdb
+/workspaces/taller/Application/obj/Debug/net9.0/Application.csproj.AssemblyReference.cache
+/workspaces/taller/Application/obj/Debug/net9.0/Application.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/taller/Application/obj/Debug/net9.0/Application.AssemblyInfoInputs.cache
+/workspaces/taller/Application/obj/Debug/net9.0/Application.AssemblyInfo.cs
+/workspaces/taller/Application/obj/Debug/net9.0/Application.csproj.CoreCompileInputs.cache
+/workspaces/taller/Application/obj/Debug/net9.0/Applicat.44B5EDA2.Up2Date
+/workspaces/taller/Application/obj/Debug/net9.0/Application.dll
+/workspaces/taller/Application/obj/Debug/net9.0/refint/Application.dll
+/workspaces/taller/Application/obj/Debug/net9.0/Application.pdb
+/workspaces/taller/Application/obj/Debug/net9.0/ref/Application.dll

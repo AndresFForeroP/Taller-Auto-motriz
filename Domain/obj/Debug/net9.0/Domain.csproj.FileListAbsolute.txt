@@ -1,0 +1,11 @@
+/workspaces/taller/Domain/bin/Debug/net9.0/Domain.deps.json
+/workspaces/taller/Domain/bin/Debug/net9.0/Domain.dll
+/workspaces/taller/Domain/bin/Debug/net9.0/Domain.pdb
+/workspaces/taller/Domain/obj/Debug/net9.0/Domain.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/taller/Domain/obj/Debug/net9.0/Domain.AssemblyInfoInputs.cache
+/workspaces/taller/Domain/obj/Debug/net9.0/Domain.AssemblyInfo.cs
+/workspaces/taller/Domain/obj/Debug/net9.0/Domain.csproj.CoreCompileInputs.cache
+/workspaces/taller/Domain/obj/Debug/net9.0/Domain.dll
+/workspaces/taller/Domain/obj/Debug/net9.0/refint/Domain.dll
+/workspaces/taller/Domain/obj/Debug/net9.0/Domain.pdb
+/workspaces/taller/Domain/obj/Debug/net9.0/ref/Domain.dll
