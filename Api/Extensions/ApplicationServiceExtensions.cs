@@ -33,25 +33,25 @@ public static class ApplicationServiceExtensions
                 .AllowAnyHeader());        //WithHeaders("accept","content-type")
 
             options.AddPolicy("CorsPolicyUrl", builder =>
-                builder.WithOrigins("https://localhost:4200", "https://localhost:5500")   //WithOrigins("https://dominio.com")
+                builder.WithOrigins("https://localhost:4200", "https://localhost:5500")
                 .AllowAnyMethod()          //WithMethods("GET","POST")
                 .AllowAnyHeader());
 
             options.AddPolicy("Dinamica", builder =>
-                builder.SetIsOriginAllowed(origin => allowed.Contains(origin))   //WithOrigins("https://dominio.com")
+                builder.SetIsOriginAllowed(origin => allowed.Contains(origin))
                 .WithMethods("GET", "POST")
-                .WithHeaders("Content-Type", "Authorization"));        //WithHeaders("accept","content-type")
+                .WithHeaders("Content-Type", "Authorization"));       
         });
     public static void AddApplicationServices(this IServiceCollection services)
     {
-        services.AddScoped<IPasswordHasher<UserMember>, PasswordHasher<UserMember>>();
+        services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
         services.AddScoped<IUserService, UserService>();
         
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
         services.AddValidatorsFromAssembly(typeof(Program).Assembly);
         services.AddAutoMapper(typeof(Program).Assembly);
-       // services.AddAutoMapper(typeof(ProductProfile).Assembly);
+     
     }
     public static IServiceCollection AddCustomRateLimiter(this IServiceCollection services)
     {
@@ -79,7 +79,6 @@ public static class ApplicationServiceExtensions
                 });
             });
 
-            // Rate Limiting específico para órdenes de servicio (60 req/min)
             options.AddPolicy("ordenesServicio", httpContext =>
             {
                 var ip = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
@@ -92,7 +91,6 @@ public static class ApplicationServiceExtensions
                 });
             });
 
-            // Rate Limiting específico para repuestos (30 req/min)
             options.AddPolicy("repuestos", httpContext =>
             {
                 var ip = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
@@ -141,10 +139,7 @@ public static class ApplicationServiceExtensions
     }
     public static void AddJwt(this IServiceCollection services, IConfiguration configuration)
     {
-        //Configuration from AppSettings
         services.Configure<JWT>(configuration.GetSection("JWT"));
-
-        //Adding Athentication - JWT
         _ = services.AddAuthentication(options =>
         {
             options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -166,33 +161,47 @@ public static class ApplicationServiceExtensions
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["JWT:Key"]!))
                 };
             });
-        // 3. Authorization – Policies para AutoTallerManager
         services.AddAuthorization(options =>
         {
-            // Políticas específicas del negocio de taller automotriz
-            options.AddPolicy("AdminOnly", policy =>
-                policy.RequireRole("Admin"));
 
-            options.AddPolicy("MecanicoOnly", policy =>
-                policy.RequireRole("Mecanico"));
+            options.AddPolicy(AutoTallerPolicies.AdminOnly, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin));
 
-            options.AddPolicy("RecepcionistaOnly", policy =>
-                policy.RequireRole("Recepcionista"));
+            options.AddPolicy(AutoTallerPolicies.CanManageUsers, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin));
 
-            // Políticas combinadas
-            options.AddPolicy("AdminOrMecanico", policy =>
-                policy.RequireRole("Admin", "Mecanico"));
+            options.AddPolicy(AutoTallerPolicies.StaffOnly, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin, AutoTallerRoles.Mecanico, AutoTallerRoles.Recepcionista));
 
-            options.AddPolicy("StaffTaller", policy =>
-                policy.RequireRole("Admin", "Mecanico", "Recepcionista"));
+            options.AddPolicy(AutoTallerPolicies.CanManageInventory, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin));
 
-            // Política para gestión de inventario (solo Admin y Mecánico)
-            options.AddPolicy("GestionInventario", policy =>
-                policy.RequireRole("Admin", "Mecanico"));
+            options.AddPolicy(AutoTallerPolicies.CanViewInventory, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin, AutoTallerRoles.Mecanico));
 
-            // Política para facturación (Admin y Recepcionista)
-            options.AddPolicy("GestionFacturacion", policy =>
-                policy.RequireRole("Admin", "Recepcionista"));
+            options.AddPolicy(AutoTallerPolicies.CanCreateOrders, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin, AutoTallerRoles.Recepcionista));
+
+            options.AddPolicy(AutoTallerPolicies.CanUpdateOrders, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin, AutoTallerRoles.Mecanico));
+
+            options.AddPolicy(AutoTallerPolicies.CanViewOrders, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin, AutoTallerRoles.Mecanico, AutoTallerRoles.Recepcionista));
+
+            options.AddPolicy(AutoTallerPolicies.CanManageClients, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin, AutoTallerRoles.Recepcionista));
+
+            options.AddPolicy(AutoTallerPolicies.CanViewClients, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin, AutoTallerRoles.Mecanico, AutoTallerRoles.Recepcionista));
+
+            options.AddPolicy(AutoTallerPolicies.CanGenerateInvoices, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin, AutoTallerRoles.Mecanico));
+
+            options.AddPolicy(AutoTallerPolicies.CanViewInvoices, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin, AutoTallerRoles.Mecanico, AutoTallerRoles.Recepcionista));
+
+            options.AddPolicy(AutoTallerPolicies.CanViewReports, policy =>
+                policy.RequireRole(AutoTallerRoles.Admin));
         });
     }
     public static void AddValidationErrors(this IServiceCollection services)

@@ -20,6 +20,10 @@ Módulo: Seguridad
 
 --##HU05## : Se realizo la estructura basica de seguridad con la estructura de carpetas y archivos de autorizacion
 
+--##HU06## : Sistema Completo de Seguridad y Autorización AutoTallerManager ademas de poder implementar las funciones de los roles en la seguridad
+
+
+
 
 
 

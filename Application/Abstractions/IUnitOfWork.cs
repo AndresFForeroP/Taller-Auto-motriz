@@ -6,10 +6,9 @@ namespace Application.Abstractions;
 public interface IUnitOfWork
 {
 
-    IUserMemberService UserMembers { get; }
-    IUserMemberRolService UserMemberRoles { get; }
+    IUsuarioService Usuarios { get; }
     IRolService Roles { get; }
-    // Task<int> SaveAsync();
+    Task<int> SaveAsync();
     Task<int> SaveChangesAsync(CancellationToken ct = default);
     Task ExecuteInTransactionAsync(Func<CancellationToken, Task> operation, CancellationToken ct = default);
 

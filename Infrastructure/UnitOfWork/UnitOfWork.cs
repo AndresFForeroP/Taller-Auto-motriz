@@ -10,12 +10,15 @@ public class UnitOfWork : IUnitOfWork
 {
         private readonly AppDbContext _context;
 
-    private IUserMemberService? _userMemberService;
+    private IUsuarioService? _usuarioService;
     private IRolService? _rolService;
+    
     public UnitOfWork(AppDbContext context)
     {
         _context = context;
     }
+    
+    public Task<int> SaveAsync() => _context.SaveChangesAsync();
     public Task<int> SaveChangesAsync(CancellationToken ct = default)
         => _context.SaveChangesAsync(ct);
     public async Task ExecuteInTransactionAsync(Func<CancellationToken, Task> operation, CancellationToken ct = default)
@@ -44,9 +47,7 @@ public class UnitOfWork : IUnitOfWork
     //         return _productRepository;
     //     }
     // }
-    public IUserMemberService UserMembers => _userMemberService ??= new UserMemberRepository(_context);
+    public IUsuarioService Usuarios => _usuarioService ??= new UsuarioRepository(_context);
     public IRolService Roles => _rolService ??= new RolRepository(_context);
-
-    public IUserMemberRolService UserMemberRoles => throw new NotImplementedException();
 
 }

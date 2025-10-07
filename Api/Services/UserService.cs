@@ -15,10 +15,11 @@ namespace Api.Services;
 
 public class UserService : IUserService
 {
-     private readonly JWT _jwt;
+    private readonly JWT _jwt;
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IPasswordHasher<UserMember> _passwordHasher;
-    public UserService(IOptions<JWT> jwt, IUnitOfWork unitOfWork, IPasswordHasher<UserMember> passwordHasher)
+    private readonly IPasswordHasher<Usuario> _passwordHasher;
+    
+    public UserService(IOptions<JWT> jwt, IUnitOfWork unitOfWork, IPasswordHasher<Usuario> passwordHasher)
     {
         _jwt = jwt.Value;
         _unitOfWork = unitOfWork;
@@ -26,27 +27,26 @@ public class UserService : IUserService
     }
     public async Task<string> RegisterAsync(RegisterDto registerDto)
     {
-        var usuario = new UserMember
+        var usuario = new Usuario
         {
-            Username = registerDto.Username ?? throw new ArgumentNullException(nameof(registerDto.Username)),
+            Nombre = registerDto.Nombre ?? throw new ArgumentNullException(nameof(registerDto.Nombre)),
             Email = registerDto.Email ?? throw new ArgumentNullException(nameof(registerDto.Email)),
             Password = registerDto.Password ?? throw new ArgumentNullException(nameof(registerDto.Password)),
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow,
-            Rols = new List<Rol>(), // Inicializar la colección
-            RefreshTokens = new List<RefreshToken>() // Inicializar RefreshTokens también
+            RefreshTokens = new List<RefreshToken>()
         };
 
         usuario.Password = _passwordHasher.HashPassword(usuario, registerDto.Password!);
 
-        var usuarioExiste = _unitOfWork.UserMembers
-                                    .Find(u => u.Username!.ToLower() == registerDto.Username!.ToLower())
+        var usuarioExiste = _unitOfWork.Usuarios
+                                    .Find(u => u.Email!.ToLower() == registerDto.Email!.ToLower())
                                     .FirstOrDefault();
 
         if (usuarioExiste == null)
         {
             var rolPredeterminado = _unitOfWork.Roles
-                                    .Find(u => u.Name == UserAuthorization.rol_default.ToString())
+                                    .Find(r => r.Name == AutoTallerRoles.Recepcionista)
                                     .FirstOrDefault();
             
             if (rolPredeterminado == null)
@@ -56,14 +56,14 @@ public class UserService : IUserService
             
             try
             {
-                // Asignar el rol por defecto antes de crear el usuario
-                usuario.Rols.Add(rolPredeterminado);
+               
+                usuario.RolId = rolPredeterminado.Id;
                 
-                // Crear el usuario con el rol asignado
-                await _unitOfWork.UserMembers.AddAsync(usuario);
-                await _unitOfWork.SaveChangesAsync();
+          
+                await _unitOfWork.Usuarios.AddAsync(usuario);
+                await _unitOfWork.SaveAsync();
 
-                return $"El usuario {registerDto.Username} ha sido registrado exitosamente con el rol por defecto.";
+                return $"El usuario {registerDto.Nombre} ha sido registrado exitosamente con el rol por defecto.";
             }
             catch (Exception ex)
             {
@@ -73,7 +73,7 @@ public class UserService : IUserService
         }
         else
         {
-            return $"El usuario con {registerDto.Username} ya se encuentra registrado.";
+            return $"El usuario con email {registerDto.Email} ya se encuentra registrado.";
         }
     }
     public async Task<DataUserDto> GetTokenAsync(LoginDto model)
@@ -85,7 +85,7 @@ public class UserService : IUserService
             datosUsuarioDto.Message = "El email no puede ser nulo o vacío.";
             return datosUsuarioDto;
         }
-        var usuario = await _unitOfWork.UserMembers
+        var usuario = await _unitOfWork.Usuarios
                     .GetByEmailAsync(model.Email);
 
         if (usuario == null)
@@ -98,7 +98,7 @@ public class UserService : IUserService
         if (string.IsNullOrEmpty(model.Password))
         {
             datosUsuarioDto.IsAuthenticated = false;
-            datosUsuarioDto.Message = $"La contraseña no puede ser nula o vacía para el usuario {usuario.Username}.";
+            datosUsuarioDto.Message = $"La contraseña no puede ser nula o vacía para el usuario {usuario.Nombre}.";
             return datosUsuarioDto;
         }
 
@@ -110,10 +110,8 @@ public class UserService : IUserService
             JwtSecurityToken jwtSecurityToken = CreateJwtToken(usuario);
             datosUsuarioDto.Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken);
             datosUsuarioDto.Email = usuario.Email;
-            datosUsuarioDto.UserName = usuario.Username;
-            datosUsuarioDto.Roles = usuario.Rols
-                                            .Select(u => u.Name!)
-                                            .ToList();
+            datosUsuarioDto.Nombre = usuario.Nombre;
+            datosUsuarioDto.Rol = usuario.Rol?.Name;
 
             if (usuario.RefreshTokens.Any(a => a.IsActive))
             {
@@ -121,51 +119,45 @@ public class UserService : IUserService
                 if (activeRefreshToken != null)
                 {
                     datosUsuarioDto.RefreshToken = activeRefreshToken.Token;
-                    datosUsuarioDto.RefreshTokenExpiration = activeRefreshToken.Expires;
+                    datosUsuarioDto.RefreshTokenExpires = activeRefreshToken.Expires;
                 }
                 else
                 {
                     // If no active refresh token is found, create a new one
                     var refreshToken = CreateRefreshToken();
                     datosUsuarioDto.RefreshToken = refreshToken.Token;
-                    datosUsuarioDto.RefreshTokenExpiration = refreshToken.Expires;
+                    datosUsuarioDto.RefreshTokenExpires = refreshToken.Expires;
                     usuario.RefreshTokens.Add(refreshToken);
-                    await _unitOfWork.UserMembers.UpdateAsync(usuario);
-                    await _unitOfWork.SaveChangesAsync();
+                    await _unitOfWork.Usuarios.UpdateAsync(usuario);
+                    await _unitOfWork.SaveAsync();
                 }
             }
             else
             {
                 var refreshToken = CreateRefreshToken();
                 datosUsuarioDto.RefreshToken = refreshToken.Token;
-                datosUsuarioDto.RefreshTokenExpiration = refreshToken.Expires;
+                datosUsuarioDto.RefreshTokenExpires = refreshToken.Expires;
                 usuario.RefreshTokens.Add(refreshToken);
-                await _unitOfWork.UserMembers.UpdateAsync(usuario);
-                await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.Usuarios.UpdateAsync(usuario);
+                await _unitOfWork.SaveAsync();
             }
 
             return datosUsuarioDto;
         }
         datosUsuarioDto.IsAuthenticated = false;
-        datosUsuarioDto.Message = $"Credenciales incorrectas para el usuario {usuario.Username}.";
+        datosUsuarioDto.Message = $"Credenciales incorrectas para el usuario {usuario.Nombre}.";
         return datosUsuarioDto;
     }
-    private JwtSecurityToken CreateJwtToken(UserMember usuario)
+    private JwtSecurityToken CreateJwtToken(Usuario usuario)
     {
-        var roles = usuario.Rols;
-        var roleClaims = new List<Claim>();
-        foreach (var role in roles)
-        {
-            roleClaims.Add(new Claim("roles", role.Name!));
-        }
         var claims = new[]
         {
-                                new Claim(JwtRegisteredClaimNames.Sub, usuario.Username!),
-                                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-                                new Claim(JwtRegisteredClaimNames.Email, usuario.Email!),
-                                new Claim("uid", usuario.Id.ToString())
-                        }
-        .Union(roleClaims);
+            new Claim(JwtRegisteredClaimNames.Sub, usuario.Nombre!),
+            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new Claim(JwtRegisteredClaimNames.Email, usuario.Email!),
+            new Claim("uid", usuario.Id.ToString()),
+            new Claim("roles", usuario.Rol?.Name ?? "")
+        };
         if (string.IsNullOrEmpty(_jwt.Key))
         {
             throw new InvalidOperationException("JWT Key cannot be null or empty.");
@@ -196,49 +188,31 @@ public class UserService : IUserService
     }
     public async Task<string> AddRoleAsync(AddRoleDto model)
     {
-
-        if (string.IsNullOrEmpty(model.Username))
+        if (string.IsNullOrEmpty(model.Email))
         {
-            return "Username cannot be null or empty.";
+            return "Email cannot be null or empty.";
         }
-        var user = await _unitOfWork.UserMembers
-                    .GetByUserNameAsync(model.Username);
+        
+        var user = await _unitOfWork.Usuarios.GetByEmailAsync(model.Email);
         if (user == null)
         {
-            return $"User {model.Username} does not exists.";
+            return $"User with email {model.Email} does not exist.";
         }
 
-        if (string.IsNullOrEmpty(model.Password))
+        var rolExists = _unitOfWork.Roles
+                                    .Find(r => r.Name!.Equals(model.RoleName, StringComparison.CurrentCultureIgnoreCase))
+                                    .FirstOrDefault();
+
+        if (rolExists != null)
         {
-            return $"Password cannot be null or empty.";
+            user.RolId = rolExists.Id;
+            await _unitOfWork.Usuarios.UpdateAsync(user);
+            await _unitOfWork.SaveAsync();
+
+            return $"Role {model.RoleName} added to user {user.Nombre} successfully.";
         }
 
-        var result = _passwordHasher.VerifyHashedPassword(user, user.Password!, model.Password);
-
-        if (result == PasswordVerificationResult.Success)
-        {
-            var rolExists = _unitOfWork.Roles
-                                        .Find(u => u.Name!.Equals(model.Role, StringComparison.CurrentCultureIgnoreCase))
-                                        .FirstOrDefault();
-
-            if (rolExists != null)
-            {
-                var userHasRole = user.Rols
-                                            .Any(u => u.Id == rolExists.Id);
-
-                if (userHasRole == false)
-                {
-                    user.Rols.Add(rolExists);
-                    await _unitOfWork.UserMembers.UpdateAsync(user);
-                    await _unitOfWork.SaveChangesAsync();
-                }
-
-                return $"Role {model.Role} added to user {model.Username} successfully.";
-            }
-
-            return $"Role {model.Role} was not found.";
-        }
-        return $"Invalid Credentials";
+        return $"Role {model.RoleName} was not found.";
     }
     public async Task<DataUserDto> RefreshTokenAsync(string refreshToken)
     {
@@ -246,8 +220,7 @@ public class UserService : IUserService
 
         try
         {
-            var usuario = await _unitOfWork.UserMembers
-                            .GetByRefreshTokenAsync(refreshToken);
+            var usuario = await _unitOfWork.Usuarios.GetByRefreshTokenAsync(refreshToken);
 
             if (usuario == null)
             {
@@ -280,19 +253,17 @@ public class UserService : IUserService
             usuario.UpdatedAt = DateTime.UtcNow;
             
             // Save changes
-            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.SaveAsync();
             
             // Generate a new Json Web Token
             dataUserDto.IsAuthenticated = true;
             JwtSecurityToken jwtSecurityToken = CreateJwtToken(usuario);
             dataUserDto.Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken);
             dataUserDto.Email = usuario.Email;
-            dataUserDto.UserName = usuario.Username;
-            dataUserDto.Roles = usuario.Rols
-                                            .Select(u => u.Name!)
-                                            .ToList();
+            dataUserDto.Nombre = usuario.Nombre;
+            dataUserDto.Rol = usuario.Rol?.Name;
             dataUserDto.RefreshToken = newRefreshToken.Token;
-            dataUserDto.RefreshTokenExpiration = newRefreshToken.Expires;
+            dataUserDto.RefreshTokenExpires = newRefreshToken.Expires;
             
             return dataUserDto;
         }

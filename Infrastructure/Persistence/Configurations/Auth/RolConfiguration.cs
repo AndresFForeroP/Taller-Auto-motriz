@@ -28,15 +28,15 @@ public class RolConfiguration : IEntityTypeConfiguration<Rol>
                    .HasMaxLength(50);
 
             builder.Property(e => e.CreatedAt)
-                .HasColumnName("createdAt")
-                .HasColumnType("date")
-                .HasDefaultValueSql("CURRENT_DATE")
+                .HasColumnName("created_at")
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .ValueGeneratedOnAdd();
 
             builder.Property(e => e.UpdatedAt)
-                .HasColumnName("updatedAt")
-                .HasColumnType("date")
-                .HasDefaultValueSql("CURRENT_DATE")
+                .HasColumnName("updated_at")
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")
                 .ValueGeneratedOnAddOrUpdate();
     }
 
