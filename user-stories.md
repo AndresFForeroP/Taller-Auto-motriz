@@ -21,3 +21,5 @@ Módulo: Seguridad
 Módulo: Entidades
 
 --##HU03## : Se agrego comenzo a agregar las entidades, se agrego la entidad de cliente y un valueobject para el manejo del email
+
+--##HU07## : Se terminaron de crear las Entidades, Enums y ValueObjects para el funcionamiento de la base de datos,queda los archivos de configuracion
