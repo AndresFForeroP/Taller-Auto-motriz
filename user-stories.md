@@ -18,5 +18,6 @@ Módulo: Inicializacion Proyecto
 
 Módulo: Seguridad
 
+Módulo: Entidades
 
-
+--##HU03## : Se agrego comenzo a agregar las entidades, se agrego la entidad de cliente y un valueobject para el manejo del email
