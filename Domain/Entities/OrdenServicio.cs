@@ -14,4 +14,9 @@ public class OrdenServicio
     public EstadoOrdenServicio EstadoOrdenServicio { get; set; }
     public DateTime FechaIngreso { get; set; }
     public DateTime FechaSalida { get; set; }
+    public EspecificacionesVehiculo? EspecificacionesVehiculo { get; set; }
+    public Cliente? Cliente { get; set; }
+    public ICollection<DetalleOrden>? DetallesOrdenes { get; set; }
+    public Factura? Factura { get; set; }
+    public Personal? Personal { get; set; }
 }
