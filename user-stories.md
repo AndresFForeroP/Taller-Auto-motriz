@@ -18,5 +18,9 @@ Módulo: Inicializacion Proyecto
 
 Módulo: Seguridad
 
+--##HU05## : Se realizo la estructura basica de seguridad con la estructura de carpetas y archivos de autorizacion
+
+
+
 
 

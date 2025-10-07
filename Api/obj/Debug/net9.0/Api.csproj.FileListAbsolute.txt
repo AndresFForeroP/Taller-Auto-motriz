@@ -301,3 +301,5 @@
 /workspaces/Taller-Auto-motriz/Api/obj/Debug/net9.0/Api.pdb
 /workspaces/Taller-Auto-motriz/Api/obj/Debug/net9.0/Api.genruntimeconfig.cache
 /workspaces/Taller-Auto-motriz/Api/obj/Debug/net9.0/ref/Api.dll
+/workspaces/taller/Api/obj/Debug/net9.0/Api.sourcelink.json
+/workspaces/taller/Api/bin/Debug/net9.0/Microsoft.EntityFrameworkCore.InMemory.dll
