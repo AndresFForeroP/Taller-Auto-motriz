@@ -29,3 +29,4 @@
 /workspaces/Taller-Auto-motriz/Application/obj/Debug/net9.0/refint/Application.dll
 /workspaces/Taller-Auto-motriz/Application/obj/Debug/net9.0/Application.pdb
 /workspaces/Taller-Auto-motriz/Application/obj/Debug/net9.0/ref/Application.dll
+/workspaces/taller/Application/obj/Debug/net9.0/Application.sourcelink.json

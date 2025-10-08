@@ -1,4 +1,6 @@
-using Infrastructure.Data;
+using Api.Extensions;
+using Api.Helpers.Errors;
+using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,15 +11,30 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-// Configurar Entity Framework con PostgreSQL
-var connectionString = builder.Configuration.GetConnectionString("Postgres");
-if (!string.IsNullOrEmpty(connectionString))
+// Configurar servicios en el orden correcto
+builder.Services.ConfigureCors();
+builder.Services.AddCustomRateLimiter();
+builder.Services.AddJwt(builder.Configuration);
+builder.Services.AddApplicationServices();
+builder.Services.AddValidationErrors();
+
+// Configurar Entity Framework - Forzar base de datos en memoria para pruebas
+builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    builder.Services.AddDbContext<ApplicationDbContext>(options =>
-        options.UseNpgsql(connectionString));
-}
+    options.UseInMemoryDatabase("AutoTallerManagerTestDB");
+    options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+});
 
 var app = builder.Build();
+
+// Seed inicial de roles y usuarios
+using (var scope = app.Services.CreateScope())
+{
+    await scope.ServiceProvider.SeedRolesAsync();
+}
+
+// Middleware de manejo de errores global (debe ir primero)
+app.UseMiddleware<ExeptionMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -25,14 +42,32 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-// Comentar HTTPS redirect para Docker
+// CORS (múltiples políticas como en el ejemplo)
+app.UseCors("CorsPolicy");
+app.UseCors("CorsPolicyUrl");
+app.UseCors("Dinamica");
+
+// HTTPS Redirection (comentado para Docker como en el ejemplo)
 // app.UseHttpsRedirection();
 
-app.UseAuthorization();
+// Rate Limiting
+app.UseRateLimiter();
+
+// Authentication y Authorization (orden correcto)
+app.UseAuthentication();  // ✅ PRIMERO - Identifica al usuario
+app.UseAuthorization();   // ✅ SEGUNDO - Verifica permisos
 
 app.MapControllers();
 
 // Health check endpoint
-app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow }));
+app.MapGet("/health", () => Results.Ok(new { 
+    status = "healthy", 
+    timestamp = DateTime.UtcNow,
+    version = "1.0.0",
+    environment = app.Environment.EnvironmentName
+}));
+
+// ✅ Sembrar roles iniciales adicionales si es necesario
+await app.Services.SeedRolesAsync();
 
 app.Run();

@@ -33,3 +33,4 @@
 /workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/refint/Infrastructure.dll
 /workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/Infrastructure.pdb
 /workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/ref/Infrastructure.dll
+/workspaces/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.sourcelink.json
