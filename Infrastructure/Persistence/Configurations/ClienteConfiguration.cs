@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Infrastructure.Persistence.Configurations;
 
-public class ClienteConfigurations : IEntityTypeConfiguration<Cliente>
+public class ClienteConfiguration : IEntityTypeConfiguration<Cliente>
 {
     public void Configure(EntityTypeBuilder<Cliente> builder)
     {
@@ -25,10 +25,12 @@ public class ClienteConfigurations : IEntityTypeConfiguration<Cliente>
                       .HasColumnName("correo")
                       .HasMaxLength(100)
                       .IsRequired();
+                Email.HasIndex(n => n.Value)
+                .IsUnique();
             });
 
         builder.Property(c => c.Contrasenia)
-            .HasColumnName("contrasenua")
+            .HasColumnName("contrasenia")
             .HasMaxLength(100)
             .IsRequired();
 
@@ -38,14 +40,28 @@ public class ClienteConfigurations : IEntityTypeConfiguration<Cliente>
 
         builder.Property(c => c.Id_Direccion)
             .HasColumnName("id_direccion");
-        
+
         builder.Property(c => c.Documento)
             .HasColumnName("id_documento");
+
+        builder.HasOne(c => c.Documento)
+            .WithOne(d => d.Cliente)
+            .HasForeignKey<Cliente>(c => c.Id_Documento)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(c => c.OrdenesServicios)
             .WithOne(os => os.Cliente)
             .HasForeignKey(os => os.Id_Cliente)
             .OnDelete(DeleteBehavior.Restrict);
-        builder.HasOne(os => os.
+
+        builder.HasMany(c => c.ClientesVehiculos)
+            .WithOne(cv => cv.Cliente)
+            .HasForeignKey(cv => cv.Id_Cliente)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(c => c.Direccion)
+            .WithOne(d => d.Cliente)
+            .HasForeignKey<Cliente>(c => c.Id_Direccion)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

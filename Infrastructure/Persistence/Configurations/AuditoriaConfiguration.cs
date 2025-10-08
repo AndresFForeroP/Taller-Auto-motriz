@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Infrastructure.Persistence.Configurations;
 
-public class AuditoriaConfigurations : IEntityTypeConfiguration<Auditoria>
+public class AuditoriaConfiguration : IEntityTypeConfiguration<Auditoria>
 {
     public void Configure(EntityTypeBuilder<Auditoria> builder)
     {
@@ -28,6 +28,7 @@ public class AuditoriaConfigurations : IEntityTypeConfiguration<Auditoria>
 
         builder.Property(a => a.MarcaTiempo)
             .HasColumnName("marca_tiempo")
+            .HasColumnType("datetime")
             .IsRequired();
 
         builder.Property(a => a.Detalle)

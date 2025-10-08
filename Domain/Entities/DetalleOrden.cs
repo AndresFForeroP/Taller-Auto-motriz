@@ -9,6 +9,6 @@ public class DetalleOrden
     public string? Id_Repuesto { get; set; }
     public int Cantidad { get; set; }
     public decimal Precio { get; set; }
-    public ICollection<Repuesto>? Repuestos { get; set; }
+    public Repuesto? Repuesto { get; set; }
     public OrdenServicio? OrdenServicio { get; set; }
 }

@@ -9,5 +9,5 @@ public class Vehiculo
     public TipoVehiculo TipoVehiculo { get; set; }
     public string? Marca { get; set; }
     public string? Modelo { get; set; }
-    public EspecificacionesVehiculo? especificacionesVehiculo { get; set; }
+    public EspecificacionesVehiculo? EspecificacionesVehiculo { get; set; }
 }

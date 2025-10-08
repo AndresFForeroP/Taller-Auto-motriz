@@ -25,3 +25,5 @@ Módulo: Entidades
 --##HU07## : Se terminaron de crear las Entidades, Enums y ValueObjects para el funcionamiento de la base de datos,queda los archivos de configuracion
 
 --##HU08## : Se implementaron 3 archivos de configuracion de entidades, la configuracion de de cliente le faltan las relacion con las llaves foraneas
+
+--##HU09## : Se terminaron de implementar los archivos de configuracion de todas las entidades, se cerrara la rama correspondiente
