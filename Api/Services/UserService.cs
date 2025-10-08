@@ -148,6 +148,7 @@ public class UserService : IUserService
         datosUsuarioDto.Message = $"Credenciales incorrectas para el usuario {usuario.Nombre}.";
         return datosUsuarioDto;
     }
+
     private JwtSecurityToken CreateJwtToken(Usuario usuario)
     {
         var claims = new[]
@@ -156,11 +157,12 @@ public class UserService : IUserService
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(JwtRegisteredClaimNames.Email, usuario.Email!),
             new Claim("uid", usuario.Id.ToString()),
-            new Claim("roles", usuario.Rol?.Name ?? "")
+            new Claim("role", usuario.Rol?.Name ?? ""),
+
         };
         if (string.IsNullOrEmpty(_jwt.Key))
         {
-            throw new InvalidOperationException("JWT Key cannot be null or empty.");
+            throw new InvalidOperationException("JWT llave no puede ser nula o vacia");
         }
         var symmetricSecurityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key));
         var signingCredentials = new SigningCredentials(symmetricSecurityKey, SecurityAlgorithms.HmacSha256);
@@ -171,7 +173,9 @@ public class UserService : IUserService
             expires: DateTime.UtcNow.AddMinutes(_jwt.DurationInMinutes),
             signingCredentials: signingCredentials);
         return jwtSecurityToken;
+
     }
+
     private RefreshToken CreateRefreshToken()
     {
         var randomNumber = new byte[32];

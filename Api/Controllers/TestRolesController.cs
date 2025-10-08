@@ -1,11 +1,13 @@
+using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/test-roles")]
 [ApiController]
-public class TestRolesController : BaseApiController
+public class TestRolesController : ControllerBase
 {
     /// <summary>
     /// Endpoint público - Sin autenticación
@@ -14,9 +16,10 @@ public class TestRolesController : BaseApiController
     [AllowAnonymous]
     public IActionResult EndpointPublico()
     {
-        return Ok(new { 
+        return Ok(new
+        {
             message = "Este endpoint es público, cualquiera puede acceder",
-            timestamp = DateTime.UtcNow 
+            timestamp = DateTime.UtcNow
         });
     }
 
@@ -27,17 +30,18 @@ public class TestRolesController : BaseApiController
     [Authorize]
     public IActionResult EndpointAutenticado()
     {
-        var username = User.Identity?.Name;
-        var roles = User.Claims
-            .Where(c => c.Type == "roles")
-            .Select(c => c.Value)
-            .ToList();
+        var nombre = User.FindFirst("sub")?.Value;
+        var email = User.FindFirst(ClaimTypes.Email)?.Value;
+        var rol = User.FindFirst("role")?.Value;
 
-        return Ok(new { 
+        return Ok(new
+        {
             message = "Solo usuarios autenticados pueden ver esto",
-            usuario = username,
-            roles = roles,
-            timestamp = DateTime.UtcNow 
+            nombre = nombre,
+            email = email,
+            usuario = email,
+            role = rol,
+            timestamp = DateTime.UtcNow
         });
     }
 
@@ -48,10 +52,15 @@ public class TestRolesController : BaseApiController
     [Authorize(Roles = "Admin")]
     public IActionResult SoloAdmin()
     {
-        return Ok(new { 
+        var nombre = User.FindFirst("sub")?.Value;
+        var rol = User.FindFirst("role")?.Value;
+        return Ok(new
+        {
             message = "¡Solo administradores pueden ver esto!",
-            usuario = User.Identity?.Name,
-            timestamp = DateTime.UtcNow 
+            usuario = nombre,
+            role = rol,
+            timestamp = DateTime.UtcNow,
+            endpoint = "solo-admin"
         });
     }
 
@@ -62,10 +71,15 @@ public class TestRolesController : BaseApiController
     [Authorize(Roles = "Mecanico")]
     public IActionResult SoloMecanico()
     {
-        return Ok(new { 
+        var nombre = User.FindFirst("sub")?.Value;
+        var rol = User.FindFirst("role")?.Value;
+        return Ok(new
+        {
             message = "¡Solo mecánicos pueden ver esto!",
-            usuario = User.Identity?.Name,
-            timestamp = DateTime.UtcNow 
+            usuario = nombre,
+            role = rol,
+            timestamp = DateTime.UtcNow,
+            endpoint = "solo-mecanico"
         });
     }
 
@@ -77,12 +91,16 @@ public class TestRolesController : BaseApiController
     public IActionResult AdminOMecanico()
     {
         var userRole = User.Claims.FirstOrDefault(c => c.Type == "roles")?.Value;
-        
-        return Ok(new { 
+        var nombre = User.FindFirst("sub")?.Value;
+        var rol = User.FindFirst("role")?.Value;
+        return Ok(new
+        {
             message = "Admin o Mecánico pueden acceder",
-            usuario = User.Identity?.Name,
-            rol = userRole,
-            timestamp = DateTime.UtcNow 
+            usuario = nombre,
+            rol = rol,
+            acceso_permitido = new[] { "Admin", "Mecanico" },
+            timestamp = DateTime.UtcNow,
+            endpoint = "admin-o-mecanico"
         });
     }
 
@@ -94,13 +112,41 @@ public class TestRolesController : BaseApiController
     public IActionResult PersonalTaller()
     {
         var userRole = User.Claims.FirstOrDefault(c => c.Type == "roles")?.Value;
-        
-        return Ok(new { 
+        var nombre = User.FindFirst("sub")?.Value;
+        var rol = User.FindFirst("role")?.Value;
+        return Ok(new
+        {
             message = "Solo personal del taller puede acceder",
-            usuario = User.Identity?.Name,
-            rol = userRole,
-            mensaje_adicional = "Los clientes NO pueden ver esto",
-            timestamp = DateTime.UtcNow 
+            usuario = nombre,
+            rol = rol,
+            persona_autorizada = new[] { "Admin", "Mecanico", "Recepcionista" },
+            nota = "Los clientes NO pueden ver esto",
+            timestamp = DateTime.UtcNow,
+            endpoint = "personal-taller"
+        });
+    }
+    
+    /// <summary>
+    /// Información detallada del usuario actual (para debugging)
+    /// </summary>
+    [HttpGet("mi-info")]
+    [Authorize]
+    public IActionResult MiInfo()
+    {
+        var claims = User.Claims.Select(c => new { 
+            Type = c.Type, 
+            Value = c.Value 
+        }).ToList();
+
+        return Ok(new {
+            message = "Información detallada del usuario autenticado",
+            nombre = User.FindFirst("sub")?.Value,
+            email = User.FindFirst(ClaimTypes.Email)?.Value,
+            rol = User.FindFirst("role")?.Value,
+            userId = User.FindFirst("uid")?.Value,
+            todos_los_claims = claims,
+            timestamp = DateTime.UtcNow,
+            endpoint = "mi-info"
         });
     }
 }

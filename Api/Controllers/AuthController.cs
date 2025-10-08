@@ -36,17 +36,16 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> LoginAsync(LoginDto model)
     {
         var result = await _userService.GetTokenAsync(model);
-        
         if (!result.IsAuthenticated)
         {
             return Unauthorized(new { message = result.Message });
-        }
 
+        }
         if (!string.IsNullOrEmpty(result.RefreshToken))
         {
             SetRefreshTokenInCookie(result.RefreshToken);
+
         }
-        
         return Ok(result);
     }
 
