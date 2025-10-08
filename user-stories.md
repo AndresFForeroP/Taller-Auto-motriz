@@ -18,6 +18,14 @@ Módulo: Inicializacion Proyecto
 
 Módulo: Seguridad
 
+--##HU05## : Se realizo la estructura basica de seguridad con la estructura de carpetas y archivos de autorizacion
+
+--##HU06## : Sistema Completo de Seguridad y Autorización AutoTallerManager ademas de poder implementar las funciones de los roles en la seguridad
+
+
+
+
+
 Módulo: Entidades
 
 --##HU03## : Se agrego comenzo a agregar las entidades, se agrego la entidad de cliente y un valueobject para el manejo del email

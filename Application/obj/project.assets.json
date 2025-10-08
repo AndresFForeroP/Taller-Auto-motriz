@@ -748,11 +748,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/workspaces/Taller-Auto-motriz/Application/Application.csproj",
+      "projectUniqueName": "/workspaces/taller/Application/Application.csproj",
       "projectName": "Application",
-      "projectPath": "/workspaces/Taller-Auto-motriz/Application/Application.csproj",
+      "projectPath": "/workspaces/taller/Application/Application.csproj",
       "packagesPath": "/home/vscode/.nuget/packages/",
-      "outputPath": "/workspaces/Taller-Auto-motriz/Application/obj/",
+      "outputPath": "/workspaces/taller/Application/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/vscode/.nuget/NuGet/NuGet.Config"
@@ -767,8 +767,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj": {
-              "projectPath": "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj"
+            "/workspaces/taller/Domain/Domain.csproj": {
+              "projectPath": "/workspaces/taller/Domain/Domain.csproj"
             }
           }
         }

@@ -21,3 +21,4 @@
 /workspaces/Taller-Auto-motriz/Domain/obj/Debug/net9.0/refint/Domain.dll
 /workspaces/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.pdb
 /workspaces/Taller-Auto-motriz/Domain/obj/Debug/net9.0/ref/Domain.dll
+/workspaces/taller/Domain/obj/Debug/net9.0/Domain.sourcelink.json

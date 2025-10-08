@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj",
+      "projectUniqueName": "/workspaces/taller/Domain/Domain.csproj",
       "projectName": "Domain",
-      "projectPath": "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj",
+      "projectPath": "/workspaces/taller/Domain/Domain.csproj",
       "packagesPath": "/home/vscode/.nuget/packages/",
-      "outputPath": "/workspaces/Taller-Auto-motriz/Domain/obj/",
+      "outputPath": "/workspaces/taller/Domain/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/vscode/.nuget/NuGet/NuGet.Config"
