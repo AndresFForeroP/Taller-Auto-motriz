@@ -28,9 +28,10 @@ public class ClienteVehiculoCofiguration : IEntityTypeConfiguration<ClienteVehic
             .HasMaxLength(17)
             .IsRequired();
 
-        builder.HasOne(cv => cv.EspecificacionesVehiculo)
-            .WithMany(v => v.ClientesVehiculos)
-            .HasForeignKey(cv => cv.Vin)
+        // Relación temporal - puede necesitar ajustes según el modelo final
+        builder.HasOne(cv => cv.Cliente)
+            .WithMany(c => c.ClientesVehiculos)
+            .HasForeignKey(cv => cv.Id_Cliente)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

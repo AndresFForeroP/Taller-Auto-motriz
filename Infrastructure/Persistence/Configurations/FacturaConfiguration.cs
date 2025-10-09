@@ -13,12 +13,13 @@ public class FacturaConfiguration : IEntityTypeConfiguration<Factura>
 
         builder.HasKey(f => f.Id);
 
-        builder.Property(f => f.ManoObra)
-            .HasColumnName("mano_obra")
+        builder.Property(f => f.OrdenServicioId)
+            .HasColumnName("orden_servicio_id")
             .IsRequired();
 
-        builder.Property(f => f.Id_OrdenServicio)
-            .HasColumnName("id_ordenservicio")
+        builder.Property(f => f.Numero)
+            .HasColumnName("numero")
+            .HasMaxLength(50)
             .IsRequired();
 
         builder.Property(f => f.MontoTotal)
@@ -26,14 +27,25 @@ public class FacturaConfiguration : IEntityTypeConfiguration<Factura>
             .HasColumnType("decimal(10,2)")
             .IsRequired();
 
+        builder.Property(f => f.Iva)
+            .HasColumnName("iva")
+            .HasColumnType("decimal(10,2)");
+
         builder.Property(f => f.FechaEmision)
             .HasColumnName("fecha_emision")
             .HasColumnType("datetime")
             .IsRequired();
 
+        builder.Property(f => f.Observaciones)
+            .HasColumnName("observaciones")
+            .HasMaxLength(500);
+
+        builder.HasIndex(f => f.Numero)
+            .IsUnique();
+
         builder.HasOne(f => f.OrdenServicio)
             .WithOne(os => os.Factura)
-            .HasForeignKey<Factura>(f => f.Id_OrdenServicio)
+            .HasForeignKey<Factura>(f => f.OrdenServicioId)
             .OnDelete(DeleteBehavior.Cascade);
 
     }

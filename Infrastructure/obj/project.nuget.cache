@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "5KG2hO3bEDM=",
+  "dgSpecHash": "8sdfQXdzLSs=",
   "success": true,
   "projectFilePath": "/workspaces/taller/Infrastructure/Infrastructure.csproj",
   "expectedPackageFiles": [
     "/home/vscode/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
+    "/home/vscode/.nuget/packages/bcrypt.net-next/4.0.3/bcrypt.net-next.4.0.3.nupkg.sha512",
     "/home/vscode/.nuget/packages/fluentvalidation/12.0.0/fluentvalidation.12.0.0.nupkg.sha512",
     "/home/vscode/.nuget/packages/mediatr/13.0.0/mediatr.13.0.0.nupkg.sha512",
     "/home/vscode/.nuget/packages/mediatr.contracts/2.0.1/mediatr.contracts.2.0.1.nupkg.sha512",

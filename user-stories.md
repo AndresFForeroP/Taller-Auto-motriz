@@ -22,7 +22,7 @@ Módulo: Seguridad
 
 --##HU06## : Sistema Completo de Seguridad y Autorización AutoTallerManager ademas de poder implementar las funciones de los roles en la seguridad
 
-
+-- ##HU10## : Se corrigieron errores con respecto alos roles y implementaciones de seguridad ademas de modificar ciertos archivos con respecto a esto
 
 
 
@@ -35,3 +35,4 @@ Módulo: Entidades
 --##HU08## : Se implementaron 3 archivos de configuracion de entidades, la configuracion de de cliente le faltan las relacion con las llaves foraneas
 
 --##HU09## : Se terminaron de implementar los archivos de configuracion de todas las entidades, se cerrara la rama correspondiente
+

@@ -18,11 +18,22 @@ builder.Services.AddJwt(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.AddValidationErrors();
 
-// Configurar Entity Framework - Forzar base de datos en memoria para pruebas
+// Configurar servicios adicionales
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddMemoryCache();
+builder.Services.AddLogging();
+
+// Configurar Entity Framework - PostgreSQL
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    options.UseInMemoryDatabase("AutoTallerManagerTestDB");
-    options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    options.UseNpgsql(connectionString, b => b.MigrationsAssembly("Infrastructure"));
+    
+    if (builder.Environment.IsDevelopment())
+    {
+        options.EnableSensitiveDataLogging();
+        options.EnableDetailedErrors();
+    }
 });
 
 var app = builder.Build();

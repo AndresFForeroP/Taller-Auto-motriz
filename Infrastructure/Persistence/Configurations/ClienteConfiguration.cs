@@ -51,7 +51,7 @@ public class ClienteConfiguration : IEntityTypeConfiguration<Cliente>
 
         builder.HasMany(c => c.OrdenesServicios)
             .WithOne(os => os.Cliente)
-            .HasForeignKey(os => os.Id_Cliente)
+            .HasForeignKey(os => os.ClienteId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(c => c.ClientesVehiculos)

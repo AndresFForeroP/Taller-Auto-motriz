@@ -5,6 +5,7 @@ using Api.Helpers;
 using Api.Helpers.Errors;
 using Api.Services;
 using Application.Abstractions;
+using Application.Abstractions.Auth;
 using Domain.Entities.Auth;
 using FluentValidation;
 using Infrastructure.UnitOfWork;
@@ -12,6 +13,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
+using AspNetCoreRateLimit;
 
 namespace Api.Extensions;
 
@@ -47,9 +49,32 @@ public static class ApplicationServiceExtensions
         services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
         services.AddScoped<IUserService, UserService>();
         
+        // Servicios de Autenticación
+        services.AddScoped<IUsuarioService, Infrastructure.Services.Auth.UsuarioService>();
+        services.AddScoped<IRolService, Infrastructure.Services.Auth.RolService>();
+        
         services.AddScoped<IUnitOfWork, UnitOfWork>();
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
-        services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+        
+        // Repositorios
+        services.AddScoped<IClienteRepository, Infrastructure.Persistence.Repositories.ClienteRepository>();
+        services.AddScoped<IVehiculoRepository, Infrastructure.Persistence.Repositories.VehiculoRepository>();
+        services.AddScoped<IOrdenServicioRepository, Infrastructure.Persistence.Repositories.OrdenServicioRepository>();
+        services.AddScoped<IRepuestoRepository, Infrastructure.Persistence.Repositories.RepuestoRepository>();
+        services.AddScoped<IPersonalRepository, Infrastructure.Persistence.Repositories.PersonalRepository>();
+        services.AddScoped<IFacturaRepository, Infrastructure.Persistence.Repositories.FacturaRepository>();
+        services.AddScoped<IPaisRepository, Infrastructure.Persistence.Repositories.PaisRepository>();
+        services.AddScoped<IDepartamentoRepository, Infrastructure.Persistence.Repositories.DepartamentoRepository>();
+        services.AddScoped<ICiudadRepository, Infrastructure.Persistence.Repositories.CiudadRepository>();
+        services.AddScoped<IDireccionRepository, Infrastructure.Persistence.Repositories.DireccionRepository>();
+        services.AddScoped<IDetalleOrdenRepository, Infrastructure.Persistence.Repositories.DetalleOrdenRepository>();
+        services.AddScoped<IAuditoriaRepository, Infrastructure.Persistence.Repositories.AuditoriaRepository>();
+        services.AddScoped<IDocumentoRepository, Infrastructure.Persistence.Repositories.DocumentoRepository>();
+        services.AddScoped<IEspecificacionesVehiculoRepository, Infrastructure.Persistence.Repositories.EspecificacionesVehiculoRepository>();
+        services.AddScoped<IClienteVehiculoRepository, Infrastructure.Persistence.Repositories.ClienteVehiculoRepository>();
+        
+        // MediatR y Validaciones
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Application.AssemblyReference).Assembly));
+        services.AddValidatorsFromAssembly(typeof(Application.AssemblyReference).Assembly);
         services.AddAutoMapper(typeof(Program).Assembly);
      
     }
