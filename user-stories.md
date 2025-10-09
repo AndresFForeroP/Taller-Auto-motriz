@@ -23,6 +23,9 @@ Módulo: Seguridad
 --##HU06## : Sistema Completo de Seguridad y Autorización AutoTallerManager ademas de poder implementar las funciones de los roles en la seguridad
 
 -- ##HU10## : Se corrigieron errores con respecto alos roles y implementaciones de seguridad ademas de modificar ciertos archivos con respecto a esto
+-- ##HU11## : Se agregaron las funciones de seguridad a algunas tablas como la creacion, edicion y asignacion de roles como cliente,Mecanico y admin 
+
+-- ##HU12## : Se arregalron problemas de usuarios y acciones para algunos roles ademas de agunas pruebas para probar los metodos Post,Get...etc
 
 
 

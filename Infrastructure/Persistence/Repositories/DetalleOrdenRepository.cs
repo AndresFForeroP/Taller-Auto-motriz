@@ -32,7 +32,7 @@ public class DetalleOrdenRepository(AppDbContext context) : IDetalleOrdenReposit
             .ToListAsync(ct);
     }
 
-    public async Task<IReadOnlyList<DetalleOrden>> GetByRepuestoIdAsync(string repuestoId, CancellationToken ct = default)
+    public async Task<IReadOnlyList<DetalleOrden>> GetByRepuestoIdAsync(int repuestoId, CancellationToken ct = default)
     {
         return await context.DetalleOrdenes
             .Where(d => d.Id_Repuesto == repuestoId)

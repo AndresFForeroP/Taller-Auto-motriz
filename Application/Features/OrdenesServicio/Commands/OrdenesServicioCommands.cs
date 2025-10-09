@@ -7,7 +7,7 @@ namespace Application.Features.OrdenesServicio.Commands;
 public record CreateOrdenServicio(
     int ClienteId,
     int VehiculoId,
-    int PersonalId,
+    int? PersonalId,
     TipoOrdenServicio TipoOrdenServicio,
     EstadoOrdenServicio Estado,
     string Descripcion,
@@ -20,7 +20,7 @@ public record UpdateOrdenServicio(
     int Id,
     int ClienteId,
     int VehiculoId,
-    int PersonalId,
+    int? PersonalId,
     TipoOrdenServicio TipoOrdenServicio,
     EstadoOrdenServicio Estado,
     string Descripcion,

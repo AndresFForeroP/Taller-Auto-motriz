@@ -9,7 +9,7 @@ public class OrdenServicio
     public int Id { get; set; }
     public int ClienteId { get; set; }
     public int VehiculoId { get; set; }
-    public int PersonalId { get; set; }
+    public int? PersonalId { get; set; }
     public TipoOrdenServicio TipoOrdenServicio { get; set; }
     public EstadoOrdenServicio Estado { get; set; }
     public string Descripcion { get; set; } = string.Empty;

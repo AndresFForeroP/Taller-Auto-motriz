@@ -10,7 +10,7 @@ public class ClienteVehiculoRepository(AppDbContext context) : IClienteVehiculoR
     {
         return await context.ClienteVehiculos
             .Include(cv => cv.Cliente)
-            .Include(cv => cv.EspecificacionesVehiculo)
+            .Include(cv => cv.Vehiculo)
             .FirstOrDefaultAsync(cv => cv.Id == id, ct);
     }
 
@@ -18,7 +18,7 @@ public class ClienteVehiculoRepository(AppDbContext context) : IClienteVehiculoR
     {
         return await context.ClienteVehiculos
             .Include(cv => cv.Cliente)
-            .Include(cv => cv.EspecificacionesVehiculo)
+            .Include(cv => cv.Vehiculo)
             .OrderBy(cv => cv.Id)
             .ToListAsync(ct);
     }
@@ -27,7 +27,7 @@ public class ClienteVehiculoRepository(AppDbContext context) : IClienteVehiculoR
     {
         return await context.ClienteVehiculos
             .Where(cv => cv.Id_Cliente == clienteId)
-            .Include(cv => cv.EspecificacionesVehiculo)
+            .Include(cv => cv.Vehiculo)
             .OrderBy(cv => cv.Id)
             .ToListAsync(ct);
     }
@@ -35,8 +35,9 @@ public class ClienteVehiculoRepository(AppDbContext context) : IClienteVehiculoR
     public async Task<IReadOnlyList<ClienteVehiculo>> GetByVehiculoIdAsync(int vehiculoId, CancellationToken ct = default)
     {
         return await context.ClienteVehiculos
-            .Where(cv => cv.EspecificacionesVehiculo!.VehiculoId == vehiculoId)
+            .Where(cv => cv.Id_Vehiculo == vehiculoId)
             .Include(cv => cv.Cliente)
+            .Include(cv => cv.Vehiculo)
             .OrderBy(cv => cv.Id)
             .ToListAsync(ct);
     }
@@ -45,14 +46,14 @@ public class ClienteVehiculoRepository(AppDbContext context) : IClienteVehiculoR
     {
         return await context.ClienteVehiculos
             .Include(cv => cv.Cliente)
-            .Include(cv => cv.EspecificacionesVehiculo)
-            .FirstOrDefaultAsync(cv => cv.Id_Cliente == clienteId && cv.EspecificacionesVehiculo!.VehiculoId == vehiculoId, ct);
+            .Include(cv => cv.Vehiculo)
+            .FirstOrDefaultAsync(cv => cv.Id_Cliente == clienteId && cv.Id_Vehiculo == vehiculoId, ct);
     }
 
     public async Task<bool> ExistsRelacionAsync(int clienteId, int vehiculoId, CancellationToken ct = default)
     {
         return await context.ClienteVehiculos
-            .AnyAsync(cv => cv.Id_Cliente == clienteId && cv.EspecificacionesVehiculo!.VehiculoId == vehiculoId, ct);
+            .AnyAsync(cv => cv.Id_Cliente == clienteId && cv.Id_Vehiculo == vehiculoId, ct);
     }
 
     public async Task<ClienteVehiculo> AddAsync(ClienteVehiculo clienteVehiculo, CancellationToken ct = default)

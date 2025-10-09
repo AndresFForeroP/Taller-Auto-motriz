@@ -31,9 +31,6 @@ public class PersonalConfiguration : IEntityTypeConfiguration<Personal>
                       .IsRequired();
             });
 
-        builder.HasIndex(p => p.Email!.Value)
-            .IsUnique();
-
         builder.Property(p => p.Contrasenia)
             .HasColumnName("contrasenia")
             .HasMaxLength(100)

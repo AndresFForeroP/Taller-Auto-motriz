@@ -7,6 +7,6 @@ public sealed record CreateCliente(
     string Nombre,
     string Apellido,
     string EmailValue,
-    string? Telefono = null,
-    string? Password = null
+    string Contrasenia,
+    string? Telefono = null
 ) : IRequest<Cliente>;

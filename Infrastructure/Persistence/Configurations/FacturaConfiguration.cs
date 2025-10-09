@@ -33,7 +33,7 @@ public class FacturaConfiguration : IEntityTypeConfiguration<Factura>
 
         builder.Property(f => f.FechaEmision)
             .HasColumnName("fecha_emision")
-            .HasColumnType("datetime")
+            .HasColumnType("timestamp with time zone")
             .IsRequired();
 
         builder.Property(f => f.Observaciones)

@@ -49,9 +49,6 @@ public class VehiculoConfiguration : IEntityTypeConfiguration<Vehiculo>
             .HasColumnName("numero_placa")
             .HasMaxLength(20);
 
-        builder.HasIndex(v => v.Vin!.Value)
-            .IsUnique();
-
         // Relaciones
         builder.HasOne(v => v.EspecificacionesVehiculo)
             .WithOne(ev => ev.Vehiculo)
@@ -61,11 +58,6 @@ public class VehiculoConfiguration : IEntityTypeConfiguration<Vehiculo>
         builder.HasMany(v => v.OrdenesServicios)
             .WithOne(os => os.Vehiculo)
             .HasForeignKey(os => os.VehiculoId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasMany(v => v.ClientesVehiculos)
-            .WithOne()
-            .HasForeignKey("VehiculoId")
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

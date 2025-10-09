@@ -21,6 +21,15 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
             .FirstOrDefaultAsync(c => c.Email!.Value == email, ct);
     }
 
+    public async Task<Cliente?> GetByDocumentoAsync(string numeroDocumento, CancellationToken ct = default)
+    {
+        return await context.Clientes
+            .Include(c => c.Documento)
+            .Include(c => c.Direccion)
+            .Include(c => c.OrdenesServicios)
+            .FirstOrDefaultAsync(c => c.Documento!.Numero == numeroDocumento, ct);
+    }
+
     public async Task<IReadOnlyList<Cliente>> GetAllAsync(CancellationToken ct = default)
     {
         return await context.Clientes

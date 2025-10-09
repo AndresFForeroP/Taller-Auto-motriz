@@ -1,6 +1,7 @@
 using Application.Abstractions;
 using Domain.Entities;
 using Domain.ValueObjects;
+using Domain.Enums;
 using MediatR;
 
 namespace Application.Features.Clientes.Commands;
@@ -17,7 +18,7 @@ public sealed class CreateClienteHandler(IClienteRepository repo) : IRequestHand
             Apellido = req.Apellido,
             Email = email,
             Telefono = req.Telefono,
-            Contrasenia = req.Password != null ? BCrypt.Net.BCrypt.HashPassword(req.Password) : null
+            Contrasenia = BCrypt.Net.BCrypt.HashPassword(req.Contrasenia)
         };
 
         return await repo.AddAsync(cliente, ct);

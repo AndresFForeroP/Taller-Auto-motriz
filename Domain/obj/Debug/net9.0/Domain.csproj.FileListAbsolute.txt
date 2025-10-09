@@ -10,3 +10,15 @@
 /workspaces/taller/Domain/obj/Debug/net9.0/refint/Domain.dll
 /workspaces/taller/Domain/obj/Debug/net9.0/Domain.pdb
 /workspaces/taller/Domain/obj/Debug/net9.0/ref/Domain.dll
+/home/jm/developnet/taller/Domain/bin/Debug/net9.0/Domain.deps.json
+/home/jm/developnet/taller/Domain/bin/Debug/net9.0/Domain.dll
+/home/jm/developnet/taller/Domain/bin/Debug/net9.0/Domain.pdb
+/home/jm/developnet/taller/Domain/obj/Debug/net9.0/Domain.GeneratedMSBuildEditorConfig.editorconfig
+/home/jm/developnet/taller/Domain/obj/Debug/net9.0/Domain.AssemblyInfoInputs.cache
+/home/jm/developnet/taller/Domain/obj/Debug/net9.0/Domain.AssemblyInfo.cs
+/home/jm/developnet/taller/Domain/obj/Debug/net9.0/Domain.csproj.CoreCompileInputs.cache
+/home/jm/developnet/taller/Domain/obj/Debug/net9.0/Domain.sourcelink.json
+/home/jm/developnet/taller/Domain/obj/Debug/net9.0/Domain.dll
+/home/jm/developnet/taller/Domain/obj/Debug/net9.0/refint/Domain.dll
+/home/jm/developnet/taller/Domain/obj/Debug/net9.0/Domain.pdb
+/home/jm/developnet/taller/Domain/obj/Debug/net9.0/ref/Domain.dll

@@ -22,8 +22,7 @@ public class OrdenServicioConfiguration : IEntityTypeConfiguration<OrdenServicio
             .IsRequired();
 
         builder.Property(os => os.PersonalId)
-            .HasColumnName("personal_id")
-            .IsRequired();
+            .HasColumnName("personal_id");
 
         builder.Property(os => os.TipoOrdenServicio)
             .HasColumnName("tipo_orden_servicio")
@@ -42,18 +41,18 @@ public class OrdenServicioConfiguration : IEntityTypeConfiguration<OrdenServicio
 
         builder.Property(os => os.FechaCreacion)
             .HasColumnName("fecha_creacion")
-            .HasColumnType("datetime")
+            .HasColumnType("timestamp with time zone")
             .HasDefaultValueSql("CURRENT_TIMESTAMP")
             .ValueGeneratedOnAdd()
             .IsRequired();
 
         builder.Property(os => os.FechaEstimadaEntrega)
             .HasColumnName("fecha_estimada_entrega")
-            .HasColumnType("datetime");
+            .HasColumnType("timestamp with time zone");
 
         builder.Property(os => os.FechaEntrega)
             .HasColumnName("fecha_entrega")
-            .HasColumnType("datetime");
+            .HasColumnType("timestamp with time zone");
 
         builder.Property(os => os.MontoEstimado)
             .HasColumnName("monto_estimado")
@@ -79,10 +78,12 @@ public class OrdenServicioConfiguration : IEntityTypeConfiguration<OrdenServicio
             .HasForeignKey(os => os.VehiculoId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(os => os.Personal)
-            .WithMany(p => p.OrdenesServicios)
-            .HasForeignKey(os => os.PersonalId)
-            .OnDelete(DeleteBehavior.Restrict);
+        // Comentado temporalmente hasta crear la tabla Personal
+        // builder.HasOne(os => os.Personal)
+        //     .WithMany(p => p.OrdenesServicios)
+        //     .HasForeignKey(os => os.PersonalId)
+        //     .OnDelete(DeleteBehavior.Restrict)
+        //     .IsRequired(false);
 
         builder.HasMany(os => os.DetallesOrdenes)
             .WithOne(dto => dto.OrdenServicio)

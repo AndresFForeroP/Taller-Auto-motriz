@@ -28,7 +28,7 @@ public class AuditoriaConfiguration : IEntityTypeConfiguration<Auditoria>
 
         builder.Property(a => a.MarcaTiempo)
             .HasColumnName("marca_tiempo")
-            .HasColumnType("datetime")
+            .HasColumnType("timestamp with time zone")
             .IsRequired();
 
         builder.Property(a => a.Detalle)

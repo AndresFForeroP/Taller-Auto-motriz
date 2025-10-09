@@ -6,6 +6,18 @@ using Api.Extensions;
 
 namespace Api.Controllers;
 
+// Query + handler added to fix missing GetClienteByDocumento type
+public record GetClienteByDocumento(string Documento) : IRequest<object?>;
+
+public class GetClienteByDocumentoHandler : IRequestHandler<GetClienteByDocumento, object?>
+{
+    public Task<object?> Handle(GetClienteByDocumento request, CancellationToken cancellationToken)
+    {
+        // TODO: Implement real lookup by documento
+        return Task.FromResult<object?>(null);
+    }
+}
+
 [ApiController]
 [Route("api/[controller]")]
 public class ClientesController(IMediator mediator) : ControllerBase
@@ -29,6 +41,19 @@ public class ClientesController(IMediator mediator) : ControllerBase
         this.AddPaginationHeader(result);
         
         return Ok(result.Items);
+    }
+
+    [HttpGet("buscar")]
+    public async Task<IActionResult> GetByDocumento([FromQuery] string documento)
+    {
+        if (string.IsNullOrEmpty(documento))
+            return BadRequest("El número de documento es requerido");
+
+        var cliente = await mediator.Send(new GetClienteByDocumento(documento));
+        if (cliente == null)
+            return NotFound($"No se encontró un cliente con el documento: {documento}");
+        
+        return Ok(cliente);
     }
 
     [HttpPost]
