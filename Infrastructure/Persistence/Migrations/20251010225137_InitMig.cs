@@ -4,10 +4,10 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace Infrastructure.Migrations
+namespace Infrastructure.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialPostgreSQL : Migration
+    public partial class InitMig : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -89,8 +89,8 @@ namespace Infrastructure.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     rolName = table.Column<string>(type: "varchar", maxLength: 50, nullable: false),
                     Description = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
-                    created_at = table.Column<DateTime>(type: "timestamp", nullable: false, defaultValueSql: "NOW()"),
-                    updated_at = table.Column<DateTime>(type: "timestamp", nullable: false, defaultValueSql: "NOW()")
+                    created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "NOW()"),
+                    updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "NOW()")
                 },
                 constraints: table =>
                 {
@@ -145,7 +145,7 @@ namespace Infrastructure.Migrations
                     entidad_afectada = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
                     tipo_accion = table.Column<string>(type: "text", nullable: false),
                     id_personal = table.Column<int>(type: "integer", nullable: true),
-                    marca_tiempo = table.Column<DateTime>(type: "timestamp", nullable: false),
+                    marca_tiempo = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     detalle = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
@@ -169,8 +169,8 @@ namespace Infrastructure.Migrations
                     email = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     password = table.Column<string>(type: "varchar", maxLength: 255, nullable: false),
                     rol_id = table.Column<int>(type: "integer", nullable: false),
-                    created_at = table.Column<DateTime>(type: "timestamp", nullable: false, defaultValueSql: "NOW()"),
-                    updated_at = table.Column<DateTime>(type: "timestamp", nullable: false, defaultValueSql: "NOW()")
+                    created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "NOW()"),
+                    updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "NOW()")
                 },
                 constraints: table =>
                 {
@@ -339,13 +339,13 @@ namespace Infrastructure.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     cliente_id = table.Column<int>(type: "integer", nullable: false),
                     vehiculo_id = table.Column<int>(type: "integer", nullable: false),
-                    personal_id = table.Column<int>(type: "integer", nullable: false),
+                    personal_id = table.Column<int>(type: "integer", nullable: true),
                     tipo_orden_servicio = table.Column<string>(type: "text", nullable: false),
                     estado = table.Column<string>(type: "text", nullable: false),
                     descripcion = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false),
-                    fecha_creacion = table.Column<DateTime>(type: "timestamp", nullable: false, defaultValueSql: "CURRENT_TIMESTAMP"),
-                    fecha_estimada_entrega = table.Column<DateTime>(type: "timestamp", nullable: true),
-                    fecha_entrega = table.Column<DateTime>(type: "timestamp", nullable: true),
+                    fecha_creacion = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "CURRENT_TIMESTAMP"),
+                    fecha_estimada_entrega = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    fecha_entrega = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     monto_estimado = table.Column<decimal>(type: "numeric(10,2)", nullable: true),
                     monto_final = table.Column<decimal>(type: "numeric(10,2)", nullable: true),
                     observaciones = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: true)
@@ -409,7 +409,7 @@ namespace Infrastructure.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     orden_servicio_id = table.Column<int>(type: "integer", nullable: false),
                     numero = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
-                    fecha_emision = table.Column<DateTime>(type: "timestamp", nullable: false),
+                    fecha_emision = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     monto_total = table.Column<decimal>(type: "numeric(10,2)", nullable: false),
                     iva = table.Column<decimal>(type: "numeric(10,2)", nullable: true),
                     observaciones = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true)

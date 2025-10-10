@@ -30,3 +30,19 @@
 /home/jm/developnet/taller/Application/obj/Debug/net9.0/refint/Application.dll
 /home/jm/developnet/taller/Application/obj/Debug/net9.0/Application.pdb
 /home/jm/developnet/taller/Application/obj/Debug/net9.0/ref/Application.dll
+C:\Proyectos visual\Taller-Auto-motriz\Application\bin\Debug\net9.0\Application.deps.json
+C:\Proyectos visual\Taller-Auto-motriz\Application\bin\Debug\net9.0\Application.dll
+C:\Proyectos visual\Taller-Auto-motriz\Application\bin\Debug\net9.0\Application.pdb
+C:\Proyectos visual\Taller-Auto-motriz\Application\bin\Debug\net9.0\Domain.dll
+C:\Proyectos visual\Taller-Auto-motriz\Application\bin\Debug\net9.0\Domain.pdb
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\Application.csproj.AssemblyReference.cache
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\Application.AssemblyInfoInputs.cache
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\Application.AssemblyInfo.cs
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\Application.csproj.CoreCompileInputs.cache
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\Application.sourcelink.json
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\Applicat.44B5EDA2.Up2Date
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\Application.dll
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\refint\Application.dll
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\Application.pdb
+C:\Proyectos visual\Taller-Auto-motriz\Application\obj\Debug\net9.0\ref\Application.dll
