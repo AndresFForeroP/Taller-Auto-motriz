@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Application.Features.Clientes.Commands;
 
-public sealed class CreateClienteHandler(IClienteRepository repo) : IRequestHandler<CreateCliente, Cliente>
+public sealed class CreateClienteHandler(IClienteRepository repo, IUnitOfWork unitOfWork) : IRequestHandler<CreateCliente, Cliente>
 {
     public async Task<Cliente> Handle(CreateCliente req, CancellationToken ct)
     {
@@ -18,9 +18,24 @@ public sealed class CreateClienteHandler(IClienteRepository repo) : IRequestHand
             Apellido = req.Apellido,
             Email = email,
             Telefono = req.Telefono,
-            Contrasenia = BCrypt.Net.BCrypt.HashPassword(req.Contrasenia)
+            Contrasenia = req.Contrasenia != null ? BCrypt.Net.BCrypt.HashPassword(req.Contrasenia) : null
         };
 
-        return await repo.AddAsync(cliente, ct);
+        // Si se proporciona información de documento, crearlo
+        if (!string.IsNullOrEmpty(req.NumeroDocumento) && req.TipoDocumento.HasValue)
+        {
+            var documento = new Documento
+            {
+                Numero = req.NumeroDocumento,
+                TipoDocumento = req.TipoDocumento.Value
+            };
+            
+            cliente.Documento = documento;
+        }
+
+        var clienteCreado = await repo.AddAsync(cliente, ct);
+        await unitOfWork.SaveAsync();
+        
+        return clienteCreado;
     }
 }

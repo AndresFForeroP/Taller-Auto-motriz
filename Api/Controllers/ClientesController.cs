@@ -1,23 +1,13 @@
 using Application.Features.Clientes.Commands;
 using Application.Features.Clientes.Queries;
+using Application.Abstractions;
+using Api.DTOs.Clientes;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Api.Extensions;
 
 namespace Api.Controllers;
-
-// Query + handler added to fix missing GetClienteByDocumento type
-public record GetClienteByDocumento(string Documento) : IRequest<object?>;
-
-public class GetClienteByDocumentoHandler : IRequestHandler<GetClienteByDocumento, object?>
-{
-    public Task<object?> Handle(GetClienteByDocumento request, CancellationToken cancellationToken)
-    {
-        // TODO: Implement real lookup by documento
-        return Task.FromResult<object?>(null);
-    }
-}
 
 [ApiController]
 [Route("api/[controller]")]
@@ -51,7 +41,8 @@ public class ClientesController(IMediator mediator) : ControllerBase
         if (string.IsNullOrEmpty(documento))
             return BadRequest("El número de documento es requerido");
 
-        var cliente = await mediator.Send(new GetClienteByDocumento(documento));
+        var query = new GetClienteByDocumento(documento);
+        var cliente = await mediator.Send(query);
         if (cliente == null)
             return NotFound($"No se encontró un cliente con el documento: {documento}");
         
@@ -60,18 +51,33 @@ public class ClientesController(IMediator mediator) : ControllerBase
 
     [HttpPost]
     [Authorize(Roles = "Admin,Recepcionista")] // Solo Admin y Recepcionista pueden crear clientes
-    public async Task<IActionResult> Create([FromBody] CreateCliente command)
+    public async Task<IActionResult> Create([FromBody] CreateClienteDto dto)
     {
+        var command = new CreateCliente(
+            dto.Nombre,
+            dto.Apellido,
+            dto.Email,
+            "DefaultPassword123!", // Puedes cambiar esto por un campo del DTO si lo necesitas
+            dto.Telefono,
+            dto.NumeroDocumento,
+            dto.TipoDocumento
+        );
+        
         var cliente = await mediator.Send(command);
         return CreatedAtAction(nameof(GetById), new { id = cliente.Id }, cliente);
     }
 
     [HttpPut("{id}")]
-    [Authorize(Roles = "Admin")] // Solo Admin puede actualizar clientes
-    public async Task<IActionResult> Update(int id, [FromBody] UpdateCliente command)
+    [Authorize(Roles = "Admin,Recepcionista")] // Admin y Recepcionista pueden actualizar clientes
+    public async Task<IActionResult> Update(int id, [FromBody] UpdateClienteDto dto)
     {
-        if (id != command.Id)
-            return BadRequest();
+        var command = new UpdateCliente(
+            Id: id,
+            Nombre: dto.Nombre,
+            Apellido: dto.Apellido,
+            EmailValue: dto.Email,
+            Telefono: dto.Telefono
+        );
 
         var result = await mediator.Send(command);
         if (!result)

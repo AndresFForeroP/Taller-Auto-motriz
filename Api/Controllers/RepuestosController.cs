@@ -57,7 +57,7 @@ public class RepuestosController(IMediator mediator) : ControllerBase
 
     [HttpPost]
     [EnableRateLimiting("repuestos")]
-    [Authorize(Roles = "Admin,Mecanico")] // Solo Admin y Mecánico pueden crear repuestos
+    [Authorize(Roles = "Admin,Mecanico,Recepcionista")] // Admin, Mecánico y Recepcionista pueden crear repuestos
     public async Task<IActionResult> Create([FromBody] CreateRepuestoDto dto)
     {
         var command = new CreateRepuesto(
@@ -76,7 +76,7 @@ public class RepuestosController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut("{id}")]
-    [Authorize(Roles = "Admin")] // Solo Admin puede actualizar repuestos
+    [Authorize(Roles = "Admin,Recepcionista")] // Admin y Recepcionista pueden actualizar repuestos
     public async Task<IActionResult> Update(int id, [FromBody] UpdateRepuestoDto dto)
     {
         var command = new UpdateRepuesto(
@@ -99,6 +99,7 @@ public class RepuestosController(IMediator mediator) : ControllerBase
     }
 
     [HttpPatch("{id}/stock")]
+    [Authorize(Roles = "Admin,Recepcionista")] // Admin y Recepcionista pueden actualizar stock (para ventas)
     public async Task<IActionResult> ActualizarStock(int id, [FromBody] int nuevoStock)
     {
         var result = await mediator.Send(new ActualizarStockRepuesto(id, nuevoStock));

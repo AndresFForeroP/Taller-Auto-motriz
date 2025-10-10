@@ -1,3 +1,5 @@
+using Domain.Enums;
+
 namespace Api.DTOs.Clientes;
 
 public record CreateClienteDto(
@@ -6,5 +8,7 @@ public record CreateClienteDto(
     string Email, 
     string? Telefono, 
     int? IdDireccion,
-    int? IdDocumento
+    int? IdDocumento,
+    string? NumeroDocumento,
+    TipoDocumento? TipoDocumento
 );

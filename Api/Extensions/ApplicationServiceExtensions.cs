@@ -24,25 +24,34 @@ public static class ApplicationServiceExtensions
 
         services.AddCors(options =>
         {
-            HashSet<String> allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-            {
-                "https://app.ejemplo.com",
-                "https://admin.ejemplo.com"
-            };
+            // Política para desarrollo - más permisiva
             options.AddPolicy("CorsPolicy", builder =>
-                builder.AllowAnyOrigin()   //WithOrigins("https://dominio.com")
-                .AllowAnyMethod()          //WithMethods("GET","POST")
-                .AllowAnyHeader());        //WithHeaders("accept","content-type")
+                builder.AllowAnyOrigin()   // Permite cualquier origen en desarrollo
+                .AllowAnyMethod()          // Permite GET, POST, PUT, DELETE, etc.
+                .AllowAnyHeader());        // Permite cualquier header
 
-            options.AddPolicy("CorsPolicyUrl", builder =>
-                builder.WithOrigins("https://localhost:4200", "https://localhost:5500")
-                .AllowAnyMethod()          //WithMethods("GET","POST")
-                .AllowAnyHeader());
+            // Política específica para frontend en desarrollo
+            options.AddPolicy("FrontendDev", builder =>
+                builder.WithOrigins(
+                    "http://localhost:3000",  // React/Next.js
+                    "http://localhost:4200",  // Angular
+                    "http://localhost:5173",  // Vite
+                    "http://localhost:8080",  // Vue.js
+                    "http://127.0.0.1:3000",
+                    "http://127.0.0.1:4200",
+                    "http://127.0.0.1:5173",
+                    "http://127.0.0.1:8080"
+                )
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .AllowCredentials());     // Permite cookies/autenticación
 
-            options.AddPolicy("Dinamica", builder =>
-                builder.SetIsOriginAllowed(origin => allowed.Contains(origin))
-                .WithMethods("GET", "POST")
-                .WithHeaders("Content-Type", "Authorization"));       
+            // Política para producción (más restrictiva)
+            options.AddPolicy("Production", builder =>
+                builder.WithOrigins("https://tu-dominio.com")
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .AllowCredentials());
         });
     public static void AddApplicationServices(this IServiceCollection services)
     {

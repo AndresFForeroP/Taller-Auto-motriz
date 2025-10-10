@@ -29,6 +29,15 @@
 - `2` = Mecanico
 - `3` = Recepcionista
 
+### 📄 Tipos de Documento (TipoDocumento)
+- `0` = CC (Cédula de Ciudadanía)
+- `1` = TI (Tarjeta de Identidad)
+- `2` = CE (Cédula de Extranjería)
+- `3` = NIT (Número de Identificación Tributaria)
+- `4` = PASAPORTE
+- `5` = PEP (Permiso Especial de Permanencia)
+- `6` = OTRO
+
 ### 🔐 MATRIZ DE PERMISOS POR ROL
 
 | **Operación** | **Admin** | **Mecánico** | **Recepcionista** |
@@ -51,13 +60,19 @@
 | DELETE (Eliminar) | ✅ | ❌ | ❌ |
 | **🔧 REPUESTOS** |
 | GET (Consultar) | ✅ | ✅ | ✅ |
-| POST (Crear) | ✅ | ✅ | ❌ |
-| PUT (Actualizar) | ✅ | ❌ | ❌ |
+| POST (Crear) | ✅ | ✅ | ✅ |
+| PUT (Actualizar) | ✅ | ❌ | ✅ |
+| PATCH (Stock/Ventas) | ✅ | ❌ | ✅ |
 | DELETE (Eliminar) | ✅ | ❌ | ❌ |
 | **🧾 FACTURAS** |
 | GET (Consultar) | ✅ | ✅ | ✅ |
 | POST (Crear) | ✅ | ✅ | ❌ |
 | PUT (Actualizar) | ✅ | ❌ | ❌ |
+| DELETE (Eliminar) | ✅ | ❌ | ❌ |
+| **👤 USUARIOS/CLIENTES** |
+| GET (Consultar) | ✅ | ✅ | ✅ |
+| POST (Crear) | ✅ | ❌ | ✅ |
+| PUT (Actualizar) | ✅ | ❌ | ✅ |
 | DELETE (Eliminar) | ✅ | ❌ | ❌ |
 
 ## 📋 SECUENCIA DE PRUEBAS RECOMENDADA
@@ -145,7 +160,7 @@ Content-Type: application/json
 
 ### 3. 👥 GESTIÓN DE CLIENTES
 
-#### 3.1 Crear Cliente (Admin o Recepcionista)
+#### 3.1 Crear Cliente CON Documento (Admin o Recepcionista)
 ```http
 POST http://localhost:5001/api/clientes
 Authorization: Bearer {ADMIN_TOKEN}
@@ -154,12 +169,34 @@ Content-Type: application/json
 {
   "nombre": "Pedro",
   "apellido": "Martínez",
-  "emailValue": "pedro.martinez@email.com",
-  "contrasenia": "Clientes123",
-  "telefono": "573001234567"
+  "email": "pedro.martinez@email.com",
+  "telefono": "573001234567",
+  "idDireccion": null,
+  "idDocumento": null,
+  "numeroDocumento": "12345678",
+  "tipoDocumento": 0
 }
 ```
 **⚠️ PERMISOS:** Solo Admin y Recepcionista pueden crear clientes
+**📝 NOTA:** Los campos `numeroDocumento` y `tipoDocumento` son opcionales pero recomendados
+
+#### 3.1.1 Crear Cliente SIN Documento (Opcional)
+```http
+POST http://localhost:5001/api/clientes
+Authorization: Bearer {ADMIN_TOKEN}
+Content-Type: application/json
+
+{
+  "nombre": "Ana",
+  "apellido": "García",
+  "email": "ana.garcia@email.com",
+  "telefono": "573001234568",
+  "idDireccion": null,
+  "idDocumento": null,
+  "numeroDocumento": null,
+  "tipoDocumento": null
+}
+```
 
 #### 3.2 Obtener Lista de Clientes (Todos los roles)
 ```http
@@ -180,7 +217,7 @@ GET http://localhost:5001/api/clientes/buscar?documento=12345678
 Authorization: Bearer {ANY_TOKEN}
 ```
 
-#### 3.5 Actualizar Cliente (Solo Admin)
+#### 3.5 Actualizar Cliente/Usuario (Admin y Recepcionista)
 ```http
 PUT http://localhost:5001/api/clientes/1
 Authorization: Bearer {ADMIN_TOKEN}
@@ -193,7 +230,7 @@ Content-Type: application/json
   "telefono": "573001234568"
 }
 ```
-**⚠️ PERMISOS:** Solo Admin puede actualizar clientes
+**✅ PERMISOS:** Admin y Recepcionista pueden actualizar clientes/usuarios
 
 #### 3.6 Eliminar Cliente (Solo Admin)
 ```http
@@ -529,34 +566,49 @@ Authorization: Bearer {ADMIN_TOKEN}
 
 ---
 
-### 8. 📊 AUDITORÍAS Y REPORTES
+### 8. 👤 GESTIÓN DE USUARIOS (via Clientes)
 
-#### 8.1 Obtener Auditorías (Solo Admin)
+> **📝 NOTA:** La gestión de "usuarios" del frontend se realiza a través del endpoint de Clientes, ya que los clientes son los usuarios finales del sistema.
+
+#### 8.1 Ver sección 3 - GESTIÓN DE CLIENTES
+Los endpoints de gestión de usuarios están en la sección de Clientes:
+- **GET /api/clientes** - Consultar usuarios/clientes (Todos los roles)
+- **POST /api/clientes** - Crear usuarios/clientes (Admin y Recepcionista)  
+- **PUT /api/clientes/{id}** - Actualizar usuarios/clientes (Admin y Recepcionista)
+- **DELETE /api/clientes/{id}** - Eliminar usuarios/clientes (Solo Admin)
+
+**✅ ACTUALIZACIÓN:** Los Recepcionistas ahora pueden editar clientes/usuarios
+
+---
+
+### 9. �📊 AUDITORÍAS Y REPORTES
+
+#### 9.1 Obtener Auditorías (Solo Admin)
 ```http
 GET http://localhost:5001/api/auditorias
 Authorization: Bearer {ADMIN_TOKEN}
 ```
 **⚠️ PERMISOS:** Solo Admin puede consultar auditorías
 
-#### 8.2 Filtrar Auditorías por Entidad (Solo Admin)
+#### 9.2 Filtrar Auditorías por Entidad (Solo Admin)
 ```http
 GET http://localhost:5001/api/auditorias?entidad=Rol
 Authorization: Bearer {ADMIN_TOKEN}
 ```
 
-#### 8.3 Filtrar Auditorías por Fecha (Solo Admin)
+#### 9.3 Filtrar Auditorías por Fecha (Solo Admin)
 ```http
 GET http://localhost:5001/api/auditorias?fechaInicio=2025-10-09&fechaFin=2025-10-10
 Authorization: Bearer {ADMIN_TOKEN}
 ```
 
-#### 8.4 Reporte de Órdenes por Período (Solo Admin)
+#### 9.4 Reporte de Órdenes por Período (Solo Admin)
 ```http
 GET http://localhost:5001/api/reportes/ordenes?fechaInicio=2025-10-01&fechaFin=2025-10-31
 Authorization: Bearer {ADMIN_TOKEN}
 ```
 
-#### 8.5 Reporte de Inventario (Solo Admin)
+#### 9.5 Reporte de Inventario (Solo Admin)
 ```http
 GET http://localhost:5001/api/reportes/inventario
 Authorization: Bearer {ADMIN_TOKEN}
@@ -564,29 +616,29 @@ Authorization: Bearer {ADMIN_TOKEN}
 
 ---
 
-### 9. 🔒 PRUEBAS DE AUTORIZACIÓN
+### 10. 🔒 PRUEBAS DE AUTORIZACIÓN
 
-#### 9.1 Acceso Sin Token (debe fallar)
+#### 10.1 Acceso Sin Token (debe fallar)
 ```http
 GET http://localhost:5001/api/clientes
 ```
 **Resultado esperado:** Status 401 Unauthorized
 
-#### 9.2 Acceso con Token Inválido (debe fallar)
+#### 10.2 Acceso con Token Inválido (debe fallar)
 ```http
 GET http://localhost:5001/api/clientes
 Authorization: Bearer invalid_token
 ```
 **Resultado esperado:** Status 401 Unauthorized
 
-#### 9.3 Recepcionista intentando eliminar cliente (debe fallar)
+#### 10.3 Recepcionista intentando eliminar cliente (debe fallar)
 ```http
 DELETE http://localhost:5001/api/clientes/1
 Authorization: Bearer {RECEPCIONISTA_TOKEN}
 ```
 **Resultado esperado:** Status 403 Forbidden
 
-#### 9.4 Recepcionista intentando actualizar orden (debe fallar)
+#### 10.4 Recepcionista intentando actualizar orden (debe fallar)
 ```http
 PUT http://localhost:5001/api/OrdenesServicio/1
 Authorization: Bearer {RECEPCIONISTA_TOKEN}
@@ -598,7 +650,7 @@ Content-Type: application/json
 ```
 **Resultado esperado:** Status 403 Forbidden
 
-#### 9.5 Mecánico intentando crear cliente (debe fallar)
+#### 10.5 Mecánico intentando crear cliente (debe fallar)
 ```http
 POST http://localhost:5001/api/clientes
 Authorization: Bearer {MECANICO_TOKEN}
@@ -612,9 +664,21 @@ Content-Type: application/json
 ```
 **Resultado esperado:** Status 403 Forbidden
 
+#### 10.6 Mecánico intentando actualizar usuario (debe fallar)
+```http
+PUT http://localhost:5001/api/usuarios/1
+Authorization: Bearer {MECANICO_TOKEN}
+Content-Type: application/json
+
+{
+  "nombre": "Intento No Autorizado"
+}
+```
+**Resultado esperado:** Status 403 Forbidden
+
 ---
 
-### 10. 🧪 PRUEBAS DE VALIDACIÓN
+### 11. 🧪 PRUEBAS DE VALIDACIÓN
 
 #### 10.1 Crear Cliente con Datos Inválidos
 ```http
