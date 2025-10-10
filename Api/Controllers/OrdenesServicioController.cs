@@ -4,12 +4,14 @@ using Api.DTOs.OrdenesServicio;
 using Domain.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.RateLimiting;
 
 namespace Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize] // Todos los endpoints requieren autenticación
 public class OrdenesServicioController(IMediator mediator) : ControllerBase
 {
     [HttpGet("{id}")]
@@ -61,6 +63,7 @@ public class OrdenesServicioController(IMediator mediator) : ControllerBase
 
     [HttpPost]
     [EnableRateLimiting("ordenesServicio")]
+    [Authorize(Roles = "Admin,Recepcionista")] // Solo Admin y Recepcionista pueden crear órdenes
     public async Task<IActionResult> Create([FromBody] CreateOrdenServicioDto dto)
     {
         var command = new CreateOrdenServicio(
@@ -79,6 +82,7 @@ public class OrdenesServicioController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin,Mecanico")] // Solo Admin y Mecánico pueden actualizar órdenes
     public async Task<IActionResult> Update(int id, [FromBody] UpdateOrdenServicioDto dto)
     {
         var command = new UpdateOrdenServicio(
@@ -103,6 +107,7 @@ public class OrdenesServicioController(IMediator mediator) : ControllerBase
     }
 
     [HttpPatch("{id}/estado")]
+    [Authorize(Roles = "Admin,Mecanico")] // Solo Admin y Mecánico pueden cambiar estado
     public async Task<IActionResult> UpdateEstado(int id, [FromBody] EstadoOrdenServicio estado)
     {
         var result = await mediator.Send(new UpdateEstadoOrdenServicio(id, estado));
@@ -113,6 +118,7 @@ public class OrdenesServicioController(IMediator mediator) : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")] // Solo Admin puede eliminar órdenes
     public async Task<IActionResult> Delete(int id)
     {
         var result = await mediator.Send(new DeleteOrdenServicio(id));

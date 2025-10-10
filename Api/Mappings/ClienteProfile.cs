@@ -9,13 +9,13 @@ public class ClienteProfile : Profile
 {
     public ClienteProfile()
     {
-        // Entity to DTO
+        // Entidad a DTO
         CreateMap<Cliente, ClienteDto>()
             .ForMember(d => d.Email, m => m.MapFrom(s => s.Email.Value))
             .ForMember(d => d.IdDireccion, m => m.MapFrom(s => s.Id_Direccion))
             .ForMember(d => d.IdDocumento, m => m.MapFrom(s => s.Id_Documento));
 
-        // Create DTO to Entity
+        // Crear DTO a Entidad
         CreateMap<CreateClienteDto, Cliente>()
             .ConstructUsing(src => new Cliente
             {
@@ -28,7 +28,7 @@ public class ClienteProfile : Profile
                 FechaRegistro = DateTime.UtcNow
             });
 
-        // Update DTO to Entity
+        // Actualizar DTO a Entidad
         CreateMap<UpdateClienteDto, Cliente>()
             .ConstructUsing(src => new Cliente
             {

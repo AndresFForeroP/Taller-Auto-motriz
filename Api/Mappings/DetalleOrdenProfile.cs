@@ -8,7 +8,7 @@ public class DetalleOrdenProfile : Profile
 {
     public DetalleOrdenProfile()
     {
-        // Entity to DTO - Agrega campos calculados
+        // Entidad a DTO - Agrega campos calculados
         CreateMap<DetalleOrden, DetalleOrdenDto>()
             .ForMember(d => d.OrdenServicioId, m => m.MapFrom(s => s.Id_OrdenServicio))
             .ForMember(d => d.RepuestoId, m => m.MapFrom(s => s.Id_Repuesto))
@@ -17,7 +17,7 @@ public class DetalleOrdenProfile : Profile
             .ForMember(d => d.NombreRepuesto, m => m.MapFrom(s => s.Repuesto != null ? s.Repuesto.Nombre : ""))
             .ForMember(d => d.CodigoRepuesto, m => m.MapFrom(s => s.Repuesto != null ? s.Repuesto.CodigoRepuesto : ""));
 
-                // Create DTO to Entity
+        // Crear DTO a Entidad
         CreateMap<CreateDetalleOrdenDto, DetalleOrden>()
             .ForMember(dest => dest.Id_OrdenServicio, opt => opt.MapFrom(src => src.IdOrdenServicio))
             .ForMember(dest => dest.Id_Repuesto, opt => opt.MapFrom(src => src.IdRepuesto))
@@ -27,7 +27,7 @@ public class DetalleOrdenProfile : Profile
             .ForMember(dest => dest.Repuesto, opt => opt.Ignore())
             .ForMember(dest => dest.OrdenServicio, opt => opt.Ignore());
 
-        // Update DTO to Entity
+        // Actualizar DTO a Entidad
         CreateMap<UpdateDetalleOrdenDto, DetalleOrden>()
             .ForMember(dest => dest.Cantidad, opt => opt.MapFrom(src => src.Cantidad))
             .ForMember(dest => dest.Precio, opt => opt.MapFrom(src => src.Precio))

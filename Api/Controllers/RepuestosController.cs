@@ -3,12 +3,14 @@ using Application.Features.Repuestos.Queries;
 using Api.DTOs.Repuestos;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.RateLimiting;
 
 namespace Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize] // Todos los endpoints requieren autenticación
 public class RepuestosController(IMediator mediator) : ControllerBase
 {
     [HttpGet("{id}")]
@@ -55,6 +57,7 @@ public class RepuestosController(IMediator mediator) : ControllerBase
 
     [HttpPost]
     [EnableRateLimiting("repuestos")]
+    [Authorize(Roles = "Admin,Mecanico")] // Solo Admin y Mecánico pueden crear repuestos
     public async Task<IActionResult> Create([FromBody] CreateRepuestoDto dto)
     {
         var command = new CreateRepuesto(
@@ -73,6 +76,7 @@ public class RepuestosController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")] // Solo Admin puede actualizar repuestos
     public async Task<IActionResult> Update(int id, [FromBody] UpdateRepuestoDto dto)
     {
         var command = new UpdateRepuesto(
@@ -105,6 +109,7 @@ public class RepuestosController(IMediator mediator) : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")] // Solo Admin puede eliminar repuestos
     public async Task<IActionResult> Delete(int id)
     {
         var result = await mediator.Send(new DeleteRepuesto(id));

@@ -9,7 +9,7 @@ public class DireccionProfile : Profile
 {
     public DireccionProfile()
     {
-        // Entity to DTO - Incluye campos calculados de navegación
+        // Entidad a DTO - Incluye campos calculados de navegación
         CreateMap<Direccion, DireccionDto>()
             .ForMember(d => d.CiudadId, m => m.MapFrom(s => s.Id_Ciudad))
             .ForMember(d => d.TipoVia, m => m.MapFrom(s => "Calle")) // Valor por defecto
@@ -23,7 +23,7 @@ public class DireccionProfile : Profile
             .ForMember(d => d.NombreDepartamento, m => m.MapFrom(s => 
                 s.Ciudad != null && s.Ciudad.Departamento != null ? s.Ciudad.Departamento.NombreDepartamento : ""));
 
-        // Create DTO to Entity
+        // Crear DTO a Entidad
         CreateMap<CreateDireccionDto, Direccion>()
             .ForMember(dest => dest.Id_Ciudad, opt => opt.MapFrom(src => src.IdCiudad))
             .ForMember(dest => dest.NumeroDireccion, opt => opt.MapFrom(src => 
@@ -33,7 +33,7 @@ public class DireccionProfile : Profile
             .ForMember(dest => dest.Ciudad, opt => opt.Ignore())
             .ForMember(dest => dest.Cliente, opt => opt.Ignore());
 
-        // Update DTO to Entity
+        // Actualizar DTO a Entidad
         CreateMap<UpdateDireccionDto, Direccion>()
             .ForMember(dest => dest.Id_Ciudad, opt => opt.MapFrom(src => src.IdCiudad))
             .ForMember(dest => dest.NumeroDireccion, opt => opt.MapFrom(src => 

@@ -8,13 +8,13 @@ public class OrdenServicioProfile : Profile
 {
     public OrdenServicioProfile()
     {
-        // Entity to DTO
+        // Entidad a DTO
         CreateMap<OrdenServicio, OrdenServicioDto>()
             .ForMember(d => d.DiasTranscurridos, m => m.MapFrom(s => (DateTime.UtcNow - s.FechaCreacion).Days))
             .ForMember(d => d.EstaAtrasada, m => m.MapFrom(s => s.FechaEstimadaEntrega.HasValue && DateTime.UtcNow > s.FechaEstimadaEntrega.Value))
             .ForMember(d => d.MontoCalculado, m => m.MapFrom(s => s.MontoFinal ?? s.MontoEstimado ?? 0));
 
-        // Create DTO to Entity
+        // Crear DTO a Entidad
         CreateMap<CreateOrdenServicioDto, OrdenServicio>()
             .ConstructUsing(src => new OrdenServicio
             {
@@ -30,7 +30,7 @@ public class OrdenServicioProfile : Profile
                 Observaciones = src.Observaciones
             });
 
-        // Update DTO to Entity
+        // Actualizar DTO a Entidad
         CreateMap<UpdateOrdenServicioDto, OrdenServicio>()
             .ConstructUsing(src => new OrdenServicio
             {

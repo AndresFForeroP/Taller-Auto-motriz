@@ -27,7 +27,7 @@ Módulo: Seguridad
 
 -- ##HU12## : Se arregalron problemas de usuarios y acciones para algunos roles ademas de agunas pruebas para probar los metodos Post,Get...etc
 
-
+-- ##HU13## : Se implementaron pruebas unitarias para los servicios de seguridad y autorizacion, se creo un proyecto de pruebas y se agregaron pruebas para los metodos de creacion y edicion de usuarios
 
 Módulo: Entidades
 

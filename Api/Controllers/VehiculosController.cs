@@ -2,11 +2,13 @@ using Application.Features.Vehiculos.Commands;
 using Application.Features.Vehiculos.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize] // Todos los endpoints requieren autenticación
 public class VehiculosController(IMediator mediator) : ControllerBase
 {
     [HttpGet("{id}")]
@@ -43,6 +45,7 @@ public class VehiculosController(IMediator mediator) : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin,Recepcionista")] // Solo Admin y Recepcionista pueden crear vehículos
     public async Task<IActionResult> Create([FromBody] CreateVehiculo command)
     {
         var vehiculo = await mediator.Send(command);
@@ -50,6 +53,7 @@ public class VehiculosController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")] // Solo Admin puede actualizar vehículos
     public async Task<IActionResult> Update(int id, [FromBody] UpdateVehiculo command)
     {
         if (id != command.Id)
@@ -63,6 +67,7 @@ public class VehiculosController(IMediator mediator) : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")] // Solo Admin puede eliminar vehículos
     public async Task<IActionResult> Delete(int id)
     {
         var result = await mediator.Send(new DeleteVehiculo(id));

@@ -2,6 +2,7 @@ using Application.Features.Clientes.Commands;
 using Application.Features.Clientes.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Api.Extensions;
 
 namespace Api.Controllers;
@@ -20,6 +21,7 @@ public class GetClienteByDocumentoHandler : IRequestHandler<GetClienteByDocument
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize] // Todos los endpoints requieren autenticación
 public class ClientesController(IMediator mediator) : ControllerBase
 {
     [HttpGet("{id}")]
@@ -57,6 +59,7 @@ public class ClientesController(IMediator mediator) : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin,Recepcionista")] // Solo Admin y Recepcionista pueden crear clientes
     public async Task<IActionResult> Create([FromBody] CreateCliente command)
     {
         var cliente = await mediator.Send(command);
@@ -64,6 +67,7 @@ public class ClientesController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")] // Solo Admin puede actualizar clientes
     public async Task<IActionResult> Update(int id, [FromBody] UpdateCliente command)
     {
         if (id != command.Id)
@@ -77,6 +81,7 @@ public class ClientesController(IMediator mediator) : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")] // Solo Admin puede eliminar clientes
     public async Task<IActionResult> Delete(int id)
     {
         var result = await mediator.Send(new DeleteCliente(id));

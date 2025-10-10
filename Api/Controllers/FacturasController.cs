@@ -3,11 +3,13 @@ using Application.Features.Facturas.Queries;
 using Api.DTOs.Facturas;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize] // Todos los endpoints requieren autenticación
 public class FacturasController(IMediator mediator) : ControllerBase
 {
     [HttpGet("{id}")]
@@ -56,6 +58,7 @@ public class FacturasController(IMediator mediator) : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin,Mecanico")] // Solo Admin y Mecánico pueden crear facturas
     public async Task<IActionResult> Create([FromBody] CreateFacturaDto dto)
     {
         var command = new CreateFactura(
@@ -71,6 +74,7 @@ public class FacturasController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")] // Solo Admin puede actualizar facturas
     public async Task<IActionResult> Update(int id, [FromBody] UpdateFacturaDto dto)
     {
         var command = new UpdateFactura(
@@ -90,6 +94,7 @@ public class FacturasController(IMediator mediator) : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")] // Solo Admin puede eliminar facturas
     public async Task<IActionResult> Delete(int id)
     {
         var result = await mediator.Send(new DeleteFactura(id));

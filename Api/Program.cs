@@ -1,3 +1,4 @@
+using System;
 using Api.Extensions;
 using Api.Helpers.Errors;
 using Infrastructure.Persistence;
@@ -58,10 +59,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-// CORS (múltiples políticas como en el ejemplo)
+// CORS - usar solo una política principal
 app.UseCors("CorsPolicy");
-app.UseCors("CorsPolicyUrl");
-app.UseCors("Dinamica");
 
 // HTTPS Redirection (comentado para Docker como en el ejemplo)
 // app.UseHttpsRedirection();
@@ -82,8 +81,5 @@ app.MapGet("/health", () => Results.Ok(new {
     version = "1.0.0",
     environment = app.Environment.EnvironmentName
 }));
-
-// ✅ Sembrar roles iniciales adicionales si es necesario
-await app.Services.SeedRolesAsync();
 
 app.Run();

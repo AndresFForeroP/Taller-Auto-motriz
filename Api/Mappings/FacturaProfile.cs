@@ -8,12 +8,12 @@ public class FacturaProfile : Profile
 {
     public FacturaProfile()
     {
-        // Entity to DTO
+        // Entidad a DTO
         CreateMap<Factura, FacturaDto>()
             .ForMember(d => d.MontoSinIva, m => m.MapFrom(s => s.Iva.HasValue ? s.MontoTotal - s.Iva.Value : s.MontoTotal))
             .ForMember(d => d.MontoConIva, m => m.MapFrom(s => s.MontoTotal));
 
-        // Create DTO to Entity
+        // Crear DTO a Entidad
         CreateMap<CreateFacturaDto, Factura>()
             .ConstructUsing(src => new Factura
             {
@@ -25,7 +25,7 @@ public class FacturaProfile : Profile
                 Observaciones = src.Observaciones
             });
 
-        // Update DTO to Entity
+        // Actualizar DTO a Entidad
         CreateMap<UpdateFacturaDto, Factura>()
             .ConstructUsing(src => new Factura
             {

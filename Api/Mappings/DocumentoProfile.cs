@@ -8,11 +8,11 @@ public class DocumentoProfile : Profile
 {
     public DocumentoProfile()
     {
-        // Entity to DTO
+        // Entidad a DTO
         CreateMap<Documento, DocumentoDto>()
             .ForMember(d => d.TipoDocumentoTexto, m => m.MapFrom(s => s.TipoDocumento.ToString()));
 
-        // Create DTO to Entity
+        // Crear DTO a Entidad
         CreateMap<CreateDocumentoDto, Documento>()
             .ConstructUsing(src => new Documento
             {
@@ -20,7 +20,7 @@ public class DocumentoProfile : Profile
                 TipoDocumento = src.TipoDocumento
             });
 
-        // Update DTO to Entity
+        // Actualizar DTO a Entidad
         CreateMap<UpdateDocumentoDto, Documento>()
             .ConstructUsing(src => new Documento
             {

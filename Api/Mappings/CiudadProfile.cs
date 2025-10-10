@@ -8,7 +8,7 @@ public class CiudadProfile : Profile
 {
     public CiudadProfile()
     {
-        // Entity to DTO
+        // Entidad a DTO
         CreateMap<Ciudad, CiudadDto>()
             .ForMember(d => d.Nombre, m => m.MapFrom(s => s.NombreCiudad))
             .ForMember(d => d.DepartamentoId, m => m.MapFrom(s => s.Id_Departamento))
@@ -16,7 +16,7 @@ public class CiudadProfile : Profile
             .ForMember(d => d.NombrePais, m => m.MapFrom(s => 
                 s.Departamento != null && s.Departamento.Pais != null ? s.Departamento.Pais.NombrePais : ""));
 
-        // Create DTO to Entity
+        // Crear DTO a Entidad
         CreateMap<CreateCiudadDto, Ciudad>()
             .ConstructUsing(src => new Ciudad
             {
@@ -24,7 +24,7 @@ public class CiudadProfile : Profile
                 Id_Departamento = src.IdDepartamento
             });
 
-        // Update DTO to Entity
+        // Actualizar DTO a Entidad
         CreateMap<UpdateCiudadDto, Ciudad>()
             .ConstructUsing(src => new Ciudad
             {

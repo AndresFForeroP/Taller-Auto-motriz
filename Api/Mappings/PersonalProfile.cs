@@ -9,13 +9,13 @@ public class PersonalProfile : Profile
 {
     public PersonalProfile()
     {
-        // Entity to DTO - Oculta la contraseña por seguridad
+        // Entidad a DTO - Oculta la contraseña por seguridad
         CreateMap<Personal, PersonalDto>()
             .ForMember(d => d.Email, m => m.MapFrom(s => s.Email.Value))
             .ForMember(d => d.TiempoEnEmpresa, m => m.MapFrom(s => (DateTime.UtcNow - s.FechaIngreso).Days))
             .ForMember(d => d.EsActivo, m => m.MapFrom(s => s.Salario.HasValue && s.Salario > 0));
 
-        // Create DTO to Entity
+        // Crear DTO a Entidad
         CreateMap<CreatePersonalDto, Personal>()
             .ConstructUsing(src => new Personal
             {
@@ -29,7 +29,7 @@ public class PersonalProfile : Profile
                 FechaIngreso = src.FechaIngreso ?? DateTime.UtcNow
             });
 
-        // Update DTO to Entity
+        // Actualizar DTO a Entidad
         CreateMap<UpdatePersonalDto, Personal>()
             .ConstructUsing(src => new Personal
             {

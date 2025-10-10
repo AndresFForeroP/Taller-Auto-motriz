@@ -308,3 +308,6 @@
 /home/jm/developnet/taller/Api/obj/Debug/net9.0/Api.pdb
 /home/jm/developnet/taller/Api/obj/Debug/net9.0/Api.genruntimeconfig.cache
 /home/jm/developnet/taller/Api/obj/Debug/net9.0/ref/Api.dll
+/home/jm/developnet/taller/Api/bin/Debug/net9.0/Swashbuckle.AspNetCore.Swagger.dll
+/home/jm/developnet/taller/Api/bin/Debug/net9.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/home/jm/developnet/taller/Api/bin/Debug/net9.0/Swashbuckle.AspNetCore.SwaggerUI.dll

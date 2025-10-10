@@ -8,7 +8,7 @@ public class RepuestoProfile : Profile
 {
     public RepuestoProfile()
     {
-        // Entity to DTO - Agrega campos calculados
+        // Entidad a DTO - Agrega campos calculados
         CreateMap<Repuesto, RepuestoDto>()
             .ForMember(d => d.ValorInventario, m => m.MapFrom(s => s.Precio * s.StockActual))
             .ForMember(d => d.EstaBajoMinimo, m => m.MapFrom(s => s.StockActual <= s.StockMinimo))
@@ -18,7 +18,7 @@ public class RepuestoProfile : Profile
                 s.StockActual <= s.StockMinimo ? "Bajo" :
                 s.StockActual <= s.StockMinimo * 2 ? "Normal" : "Alto"));
 
-        // Create DTO to Entity
+        // Crear DTO a Entidad
         CreateMap<CreateRepuestoDto, Repuesto>()
             .ConstructUsing(src => new Repuesto
             {
@@ -33,7 +33,7 @@ public class RepuestoProfile : Profile
                 Categoria = src.Categoria
             });
 
-        // Update DTO to Entity
+        // Actualizar DTO a Entidad
         CreateMap<UpdateRepuestoDto, Repuesto>()
             .ConstructUsing(src => new Repuesto
             {

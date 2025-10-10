@@ -9,11 +9,11 @@ public class VehiculoProfile : Profile
 {
     public VehiculoProfile()
     {
-        // Entity to DTO
+        // Entidad a DTO
         CreateMap<Vehiculo, VehiculoDto>()
             .ForMember(d => d.Vin, m => m.MapFrom(s => s.Vin.Value));
 
-        // Create DTO to Entity
+        // Crear DTO a Entidad
         CreateMap<CreateVehiculoDto, Vehiculo>()
             .ConstructUsing(src => new Vehiculo
             {
@@ -26,7 +26,7 @@ public class VehiculoProfile : Profile
                 NumeroPlaca = src.NumeroPlaca
             });
 
-        // Update DTO to Entity
+        // Actualizar DTO a Entidad
         CreateMap<UpdateVehiculoDto, Vehiculo>()
             .ConstructUsing(src => new Vehiculo
             {

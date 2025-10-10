@@ -5,7 +5,7 @@ namespace Api.DTOs.OrdenesServicio;
 public record CreateOrdenServicioDto(
     int ClienteId,
     int VehiculoId,
-    int PersonalId,
+    int? PersonalId,
     TipoOrdenServicio TipoOrdenServicio,
     EstadoOrdenServicio Estado,
     string Descripcion,
