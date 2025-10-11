@@ -90,6 +90,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     await scope.ServiceProvider.SeedRolesAsync();
+    await scope.ServiceProvider.SeedInitialDataAsync();
 }
 
 // Middleware de manejo de errores global (debe ir primero)
