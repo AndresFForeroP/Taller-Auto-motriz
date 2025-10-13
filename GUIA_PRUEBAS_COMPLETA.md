@@ -618,7 +618,10 @@ Authorization: Bearer {ADMIN_TOKEN}
 
 ### 10. 🔒 PRUEBAS DE AUTORIZACIÓN
 
-#### 10.1 Acceso Sin Token (debe fallar)
+#### 10.1 Acceso Sin Token (deb
+GET http://localhost:5001/api/clientes
+Authorization: Bearer invalid_token
+```e fallar)
 ```http
 GET http://localhost:5001/api/clientes
 ```
@@ -643,7 +646,10 @@ Authorization: Bearer {RECEPCIONISTA_TOKEN}
 PUT http://localhost:5001/api/OrdenesServicio/1
 Authorization: Bearer {RECEPCIONISTA_TOKEN}
 Content-Type: application/json
-
+rear cliente (debe fallar)
+```http
+POST http://localhost:5001/api/clientes
+Authorization: Bearer {MECANICO
 {
   "estado": 1
 }

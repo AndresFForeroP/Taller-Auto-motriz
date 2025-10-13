@@ -29,6 +29,13 @@ Módulo: Seguridad
 
 -- ##HU13## : Se implementaron pruebas unitarias para los servicios de seguridad y autorizacion, se creo un proyecto de pruebas y se agregaron pruebas para los metodos de creacion y edicion de usuarios
 
+-- ##HU14## : Se agregaron mas pruebas unitarias para los servicios de seguridad y autorizacion, se agregaron pruebas para los metodos de login y obtencion de usuarios
+-- ##HU16##: Se corrigieron errores en las pruebas unitarias y se agregaron mas pruebas para los servicios de seguridad y autorizacion
+
+-- ##HU16## : Se agregaron funciones para la consulta de datos ademas de datos de prueba para ver si funcionaban los metodos de seguridad y autorizacion
+
+-- ##HU17## : Se Agregaron funciones extras para la consulta de datos con respecto alos roles y al personal
+
 Módulo: Entidades
 
 --##HU03## : Se agrego comenzo a agregar las entidades, se agrego la entidad de cliente y un valueobject para el manejo del email
