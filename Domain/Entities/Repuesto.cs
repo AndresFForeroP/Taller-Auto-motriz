@@ -14,7 +14,6 @@ public class Repuesto
     public string? Marca { get; set; }
     public string? Modelo { get; set; }
     public string? Categoria { get; set; }
-    
-    // Navigation properties
+
     public ICollection<DetalleOrden>? DetallesOrdenes { get; set; }
 }

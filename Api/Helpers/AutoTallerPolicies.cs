@@ -39,6 +39,7 @@ public static class AutoTallerPolicies
 public static class AutoTallerRoles
 {
     public const string Admin = "Admin";
-    public const string Mecanico = "Mecánico"; 
+    public const string Mecanico = "Mecánico";
     public const string Recepcionista = "Recepcionista";
+    public const string Cliente = "Cliente";
 }

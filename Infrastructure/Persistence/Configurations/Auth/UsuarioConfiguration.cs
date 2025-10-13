@@ -1,67 +1,113 @@
-using System;
-using Domain.Entities.Auth;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Domain.Entities;
 
-namespace Infrastructure.Persistence.Configurations.Auth;
+namespace Persistence.Configuration;
 
 public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
 {
     public void Configure(EntityTypeBuilder<Usuario> builder)
     {
-        builder.ToTable("usuarios");
+        builder.ToTable("Usuarios");
 
-        builder.HasKey(u => u.Id);
-        builder.Property(di => di.Id)
-               .ValueGeneratedOnAdd()
-               .IsRequired()
-               .HasColumnName("id");
-
-        builder.Property(u => u.Nombre)
-            .HasMaxLength(100)
+        builder.HasKey(e => e.Id);
+        
+        builder.Property(e => e.Nombre)
             .IsRequired()
+            .HasMaxLength(100)
             .HasColumnName("nombre");
+        
+        builder.Property(e => e.Telefono)
+            .IsRequired(false)
+            .HasMaxLength(20)
+            .HasColumnName("telefono");
+        
+        builder.Property(e => e.Password)
+            .IsRequired(false)
+            .HasMaxLength(255)
+            .HasColumnName("contrasenia");
+        
+        builder.Property(e => e.Salario)
+            .IsRequired(false)
+            .HasColumnType("decimal(10,2)")
+            .HasColumnName("salario");
 
-        builder.Property(u => u.Email)
-            .HasMaxLength(100)
-            .IsRequired()
-            .HasColumnName("email");
-
-        builder.HasIndex(u => u.Email).IsUnique();
-
-        builder.Property(u => u.Password)
-           .HasColumnType("varchar")
-           .HasMaxLength(255)
-           .IsRequired()
-           .HasColumnName("password");
-
-        builder.Property(u => u.RolId)
+        builder.OwnsOne(e => e.Email, nav =>
+        {
+            nav.Property(e => e.Value)
+                .IsRequired()
+                .HasMaxLength(255)
+                .HasColumnName("email");
+            
+            nav.HasIndex(e => e.Value)
+                .IsUnique()
+                .HasDatabaseName("IX_Usuarios_Email_Unique");
+        });
+        
+        builder.Property(e => e.RolId)
             .IsRequired()
             .HasColumnName("rol_id");
-
+        
+        builder.Property(e => e.Id_Direccion)
+            .IsRequired(false)
+            .HasColumnName("id_direccion");
+        
+        builder.Property(e => e.Id_Documento)
+            .IsRequired(false)
+            .HasColumnName("id_documento");
+        
+        builder.HasOne(e => e.Rol)
+            .WithMany()
+            .HasForeignKey(e => e.RolId)
+            .OnDelete(DeleteBehavior.Restrict)
+            .HasConstraintName("FK_Usuarios_Roles");
+        
+        builder.HasOne(e => e.Direccion)
+            .WithMany()
+            .HasForeignKey(e => e.Id_Direccion)
+            .OnDelete(DeleteBehavior.SetNull)
+            .HasConstraintName("FK_Usuarios_Direcciones");
+        
+        builder.HasOne(e => e.Documento)
+            .WithMany()
+            .HasForeignKey(e => e.Id_Documento)
+            .OnDelete(DeleteBehavior.SetNull)
+            .HasConstraintName("FK_Usuarios_Documentos");
+        
+        builder.HasMany(e => e.RefreshTokens)
+            .WithOne()
+            .OnDelete(DeleteBehavior.Cascade)
+            .HasConstraintName("FK_RefreshTokens_Usuarios");
+        
+        builder.HasMany(e => e.OrdenesServicios)
+            .WithOne()
+            .OnDelete(DeleteBehavior.SetNull)
+            .HasConstraintName("FK_OrdenesServicios_Usuarios");
+        
+        builder.HasMany(e => e.ClientesVehiculos)
+            .WithOne()
+            .OnDelete(DeleteBehavior.Cascade)
+            .HasConstraintName("FK_ClientesVehiculos_Usuarios");
+        
+        builder.HasMany(e => e.Auditorias)
+            .WithOne()
+            .OnDelete(DeleteBehavior.SetNull)
+            .HasConstraintName("FK_Auditorias_Usuarios");
+        
+        builder.HasIndex(e => e.RolId)
+            .HasDatabaseName("IX_Usuarios_RolId");
+        
+        builder.HasIndex(e => e.Id_Direccion)
+            .HasDatabaseName("IX_Usuarios_IdDireccion");
+        
+        builder.HasIndex(e => e.Id_Documento)
+            .HasDatabaseName("IX_Usuarios_IdDocumento");
+        
         builder.Property(e => e.CreatedAt)
-            .HasColumnName("created_at")
-            .HasColumnType("timestamp with time zone")
-            .HasDefaultValueSql("NOW()")
-            .ValueGeneratedOnAdd();
-
+            .HasColumnName("fecha_creacion")
+            .HasDefaultValueSql("GETUTCDATE()");
+        
         builder.Property(e => e.UpdatedAt)
-            .HasColumnName("updated_at")
-            .HasColumnType("timestamp with time zone")
-            .HasDefaultValueSql("NOW()")
-            .ValueGeneratedOnAddOrUpdate();
-
-        // Relación One-to-Many con Rol
-        builder.HasOne(u => u.Rol)
-               .WithMany(r => r.Usuarios)
-               .HasForeignKey(u => u.RolId)
-               .OnDelete(DeleteBehavior.Restrict);
-
-        // Relación One-to-Many con RefreshTokens
-        builder.HasMany(u => u.RefreshTokens)
-               .WithOne(rt => rt.Usuario)
-               .HasForeignKey(rt => rt.UserId)
-               .OnDelete(DeleteBehavior.Cascade);
+            .HasColumnName("fecha_actualizacion");
     }
-
 }

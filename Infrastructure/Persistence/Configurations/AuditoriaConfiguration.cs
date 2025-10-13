@@ -23,8 +23,8 @@ public class AuditoriaConfiguration : IEntityTypeConfiguration<Auditoria>
                    .HasConversion<string>()
                    .IsRequired();
 
-        builder.Property(a => a.Id_Personal)
-            .HasColumnName("id_personal");
+        builder.Property(a => a.Id_Usuario)
+            .HasColumnName("id_usuario");
 
         builder.Property(a => a.MarcaTiempo)
             .HasColumnName("marca_tiempo")
@@ -35,9 +35,9 @@ public class AuditoriaConfiguration : IEntityTypeConfiguration<Auditoria>
             .HasColumnName("detalle")
             .HasColumnType("text");
 
-        builder.HasOne(p => p.Personal)
+        builder.HasOne(p => p.Usuario)
             .WithMany(a => a.Auditorias)
-            .HasForeignKey(a => a.Id_Personal)
+            .HasForeignKey(a => a.Id_Usuario)
             .OnDelete(DeleteBehavior.SetNull);
     }
 }

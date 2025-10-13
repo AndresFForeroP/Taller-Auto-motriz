@@ -22,7 +22,7 @@ public class ClienteVehiculoConfiguration : IEntityTypeConfiguration<ClienteVehi
             .IsRequired();
 
         // Relaciones
-        builder.HasOne(cv => cv.Cliente)
+        builder.HasOne(cv => cv.Usuario)
             .WithMany(c => c.ClientesVehiculos)
             .HasForeignKey(cv => cv.Id_Cliente)
             .OnDelete(DeleteBehavior.Restrict);

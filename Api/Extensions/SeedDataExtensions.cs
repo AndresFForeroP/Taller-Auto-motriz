@@ -3,6 +3,7 @@ using Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Api.Helpers;
+using Domain.Entities;
 
 namespace Api.Extensions;
 
@@ -21,7 +22,8 @@ public static class SeedDataExtensions
             {
                 new() { Name = AutoTallerRoles.Admin, Description = "Administrador del taller", CreatedAt = DateTime.UtcNow },
                 new() { Name = AutoTallerRoles.Mecanico, Description = "Mecánico del taller", CreatedAt = DateTime.UtcNow },
-                new() { Name = AutoTallerRoles.Recepcionista, Description = "Recepcionista del taller", CreatedAt = DateTime.UtcNow }
+                new() { Name = AutoTallerRoles.Recepcionista, Description = "Recepcionista del taller", CreatedAt = DateTime.UtcNow },
+                new() { Name = AutoTallerRoles.Cliente, Description = "Cliente del taller", CreatedAt = DateTime.UtcNow }
             };
 
             await context.Rols.AddRangeAsync(roles);
@@ -35,6 +37,7 @@ public static class SeedDataExtensions
             var adminRole = roles.First(r => r.Name == AutoTallerRoles.Admin);
             var mecanicoRole = roles.First(r => r.Name == AutoTallerRoles.Mecanico);
             var recepcionistaRole = roles.First(r => r.Name == AutoTallerRoles.Recepcionista);
+            var clienteRole = roles.First(r => r.Name == AutoTallerRoles.Cliente);
 
             var adminUser = new Usuario
             {
@@ -83,9 +86,6 @@ public static class SeedDataExtensions
     {
         using var scope = serviceProvider.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-        // Solo si la base está vacía
-        // País, Departamento, Ciudad
         if (!await context.Paises.AnyAsync()) {
             var pais = new Domain.Entities.Pais { NombrePais = "Colombia" };
             await context.Paises.AddAsync(pais);
@@ -134,26 +134,25 @@ public static class SeedDataExtensions
             await context.SaveChangesAsync();
         }
 
-        // Crear clientes
-        if (!await context.Clientes.AnyAsync()) {
+        if (!await context.Usuarios.AnyAsync()) {
+            var roles = await context.Rols.AsNoTracking().ToListAsync();
             var direcciones = await context.Direcciones.ToListAsync();
             var documentos = await context.Documentos.ToListAsync();
-            var clientes = new List<Domain.Entities.Cliente>();
+            var clienteRole = roles.First(r => r.Name == AutoTallerRoles.Cliente);
+            var clientes = new List<Domain.Entities.Usuario>();
             for (int i = 1; i <= 5; i++)
             {
-                clientes.Add(new Domain.Entities.Cliente
+                clientes.Add(new Domain.Entities.Usuario
                 {
                     Nombre = $"Cliente{i}",
-                    Apellido = $"Apellido{i}",
                     Email = new Domain.ValueObjects.Email($"cliente{i}@mail.com"),
                     Telefono = $"30000000{i}",
-                    FechaRegistro = DateTime.UtcNow,
-                    Direccion = direcciones[i-1],
-                    Documento = documentos[i-1],
-                    Contrasenia = "Cliente123!"
+                    RolId = clienteRole.Id,
+                    CreatedAt = DateTime.UtcNow,
+                    Password  = "Cliente123!"
                 });
             }
-            await context.Clientes.AddRangeAsync(clientes);
+            await context.Usuarios.AddRangeAsync(clientes);
             await context.SaveChangesAsync();
         }
 
@@ -162,8 +161,6 @@ public static class SeedDataExtensions
             var vehiculos = new List<Domain.Entities.Vehiculo>();
             for (int i = 1; i <= 5; i++)
             {
-                // VIN: 17 caracteres, ejemplo: 1HGCM82633A123456
-                // Prefijo 11 + número 6 = 17
                 var vinStr = $"1HGCM82633A{i:000000}"; // 11+6=17
                 var vehiculo = new Domain.Entities.Vehiculo
                 {
@@ -180,7 +177,7 @@ public static class SeedDataExtensions
             await context.SaveChangesAsync();
         }
         if (!await context.ClienteVehiculos.AnyAsync()) {
-            var clientes = await context.Clientes.ToListAsync();
+            var clientes = await context.Usuarios.ToListAsync();
             var vehiculos = await context.Vehiculos.ToListAsync();
             var relaciones = new List<Domain.Entities.ClienteVehiculo>();
             for (int i = 0; i < 5; i++)
@@ -195,36 +192,6 @@ public static class SeedDataExtensions
             await context.SaveChangesAsync();
         }
 
-        // Personal (mecánico y recepcionista)
-        if (!await context.Personales.AnyAsync()) {
-            var personal = new List<Domain.Entities.Personal>
-            {
-                new Domain.Entities.Personal
-                {
-                    Nombre = "Pedro",
-                    Apellido = "Mecánico",
-                    Rol = Domain.Enums.Rol.Mecanico,
-                    Email = new Domain.ValueObjects.Email("pmecanico@taller.com"),
-                    Telefono = "3001234567",
-                    Salario = 2500000,
-                    Contrasenia = "Mecanico123!"
-                },
-                new Domain.Entities.Personal
-                {
-                    Nombre = "Ana",
-                    Apellido = "Recepcionista",
-                    Rol = Domain.Enums.Rol.Recepcionista,
-                    Email = new Domain.ValueObjects.Email("arecepcion@taller.com"),
-                    Telefono = "3007654321",
-                    Salario = 2000000,
-                    Contrasenia = "Recepcionista123!"
-                }
-            };
-            await context.Personales.AddRangeAsync(personal);
-            await context.SaveChangesAsync();
-        }
-
-        // Crear repuestos
         if (!await context.Repuestos.AnyAsync()) {
             var repuestos = new List<Domain.Entities.Repuesto>();
             var marcas = new[] { "Toyota", "Chevrolet", "Renault", "Mazda", "Kia" };
@@ -249,11 +216,10 @@ public static class SeedDataExtensions
             await context.SaveChangesAsync();
         }
 
-        // Crear órdenes de servicio y detalles
         if (!await context.OrdenServicios.AnyAsync()) {
-            var clientes = await context.Clientes.ToListAsync();
+            var clientes = await context.Usuarios.ToListAsync();
             var vehiculos = await context.Vehiculos.ToListAsync();
-            var personal = await context.Personales.ToListAsync();
+            var personal = await context.Usuarios.ToListAsync();
             var ordenes = new List<Domain.Entities.OrdenServicio>();
             for (int i = 0; i < 5; i++)
             {
@@ -292,7 +258,6 @@ public static class SeedDataExtensions
             await context.SaveChangesAsync();
         }
 
-        // Crear facturas
         if (!await context.Facturas.AnyAsync()) {
             var ordenes = await context.OrdenServicios.ToListAsync();
             var detalles = await context.DetalleOrdenes.ToListAsync();
@@ -314,14 +279,13 @@ public static class SeedDataExtensions
             await context.SaveChangesAsync();
         }
 
-        // Auditoría ejemplo
         if (!await context.Auditorias.AnyAsync()) {
-            var personal = await context.Personales.FirstOrDefaultAsync();
+            var personal = await context.Usuarios.FirstOrDefaultAsync();
             await context.Auditorias.AddAsync(new Domain.Entities.Auditoria
             {
                 EntidadAfectada = "Cliente",
                 TipoAccion = Domain.Enums.TipoAccion.Crear,
-                Id_Personal = personal?.Id,
+                Id_Usuario = personal?.Id,
                 MarcaTiempo = DateTime.UtcNow,
                 Detalle = "Creación de cliente de prueba"
             });
