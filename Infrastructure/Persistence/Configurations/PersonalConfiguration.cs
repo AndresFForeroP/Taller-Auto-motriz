@@ -23,14 +23,12 @@ public class PersonalConfiguration : IEntityTypeConfiguration<Personal>
             .HasConversion<string>()
             .IsRequired();
 
-        builder.OwnsOne(p => p.Correo, Email =>
+        builder.OwnsOne(p => p.Email, email =>
             {
-                Email.Property(n => n.Value)
-                      .HasColumnName("correo")
+                email.Property(n => n.Value)
+                      .HasColumnName("email")
                       .HasMaxLength(100)
                       .IsRequired();
-                Email.HasIndex(n => n.Value)
-                .IsUnique();
             });
 
         builder.Property(p => p.Contrasenia)
@@ -46,7 +44,7 @@ public class PersonalConfiguration : IEntityTypeConfiguration<Personal>
 
         builder.HasMany(p => p.OrdenesServicios)
             .WithOne(os => os.Personal)
-            .HasForeignKey(os => os.Id_Personal)
+            .HasForeignKey(os => os.PersonalId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

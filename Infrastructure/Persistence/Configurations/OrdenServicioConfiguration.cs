@@ -13,53 +13,77 @@ public class OrdenServicioConfiguration : IEntityTypeConfiguration<OrdenServicio
 
         builder.HasKey(os => os.Id);
 
-        builder.Property(os => os.Id_Cliente)
-            .HasColumnName("id_cliente")
+        builder.Property(os => os.ClienteId)
+            .HasColumnName("cliente_id")
             .IsRequired();
 
-        builder.OwnsOne(os => os.Vin, vin =>
-        {
-            vin.Property(v => v.Value)
-                .HasColumnName("vin")
-                .HasMaxLength(17)
-                .IsRequired();
-        });
+        builder.Property(os => os.VehiculoId)
+            .HasColumnName("vehiculo_id")
+            .IsRequired();
 
-        builder.Property(os => os.Tipo)
-            .HasColumnName("tipo")
+        builder.Property(os => os.PersonalId)
+            .HasColumnName("personal_id");
+
+        builder.Property(os => os.TipoOrdenServicio)
+            .HasColumnName("tipo_orden_servicio")
             .HasConversion<string>()
             .IsRequired();
 
-        builder.Property(os => os.Id_Personal)
-            .HasColumnName("id_personal")
-            .IsRequired();
-
-        builder.Property(os => os.EstadoOrdenServicio)
+        builder.Property(os => os.Estado)
             .HasColumnName("estado")
             .HasConversion<string>()
             .IsRequired();
 
-        builder.Property(os => os.FechaIngreso)
-            .HasColumnName("fecha_ingreso")
-            .HasColumnType("datetime")
+        builder.Property(os => os.Descripcion)
+            .HasColumnName("descripcion")
+            .HasMaxLength(500)
+            .IsRequired();
+
+        builder.Property(os => os.FechaCreacion)
+            .HasColumnName("fecha_creacion")
+            .HasColumnType("timestamp with time zone")
             .HasDefaultValueSql("CURRENT_TIMESTAMP")
             .ValueGeneratedOnAdd()
             .IsRequired();
 
+        builder.Property(os => os.FechaEstimadaEntrega)
+            .HasColumnName("fecha_estimada_entrega")
+            .HasColumnType("timestamp with time zone");
 
-        builder.Property(os => os.FechaSalida)
-            .HasColumnName("fecha_salida")
-            .HasColumnType("datetime");
+        builder.Property(os => os.FechaEntrega)
+            .HasColumnName("fecha_entrega")
+            .HasColumnType("timestamp with time zone");
 
-        builder.HasOne(os => os.EspecificacionesVehiculo)
-            .WithMany(ev => ev.OrdenesServicios)
-            .HasForeignKey(os => os.Vin)
-            .OnDelete(DeleteBehavior.Restrict);
+        builder.Property(os => os.MontoEstimado)
+            .HasColumnName("monto_estimado")
+            .HasColumnType("decimal(10,2)");
 
+        builder.Property(os => os.MontoFinal)
+            .HasColumnName("monto_final")
+            .HasColumnType("decimal(10,2)");
+
+        builder.Property(os => os.Observaciones)
+            .HasColumnName("observaciones")
+            .HasMaxLength(1000);
+
+
+        // Relaciones
         builder.HasOne(os => os.Cliente)
             .WithMany(c => c.OrdenesServicios)
-            .HasForeignKey(os => os.Id_Cliente)
+            .HasForeignKey(os => os.ClienteId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(os => os.Vehiculo)
+            .WithMany(v => v.OrdenesServicios)
+            .HasForeignKey(os => os.VehiculoId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Comentado temporalmente hasta crear la tabla Personal
+        // builder.HasOne(os => os.Personal)
+        //     .WithMany(p => p.OrdenesServicios)
+        //     .HasForeignKey(os => os.PersonalId)
+        //     .OnDelete(DeleteBehavior.Restrict)
+        //     .IsRequired(false);
 
         builder.HasMany(os => os.DetallesOrdenes)
             .WithOne(dto => dto.OrdenServicio)
@@ -68,12 +92,7 @@ public class OrdenServicioConfiguration : IEntityTypeConfiguration<OrdenServicio
 
         builder.HasOne(os => os.Factura)
             .WithOne(f => f.OrdenServicio)
-            .HasForeignKey<Factura>(f => f.Id_OrdenServicio)
+            .HasForeignKey<Factura>(f => f.OrdenServicioId)
             .OnDelete(DeleteBehavior.Cascade);
-            
-        builder.HasOne(os => os.Personal)
-            .WithMany(ev => ev.OrdenesServicios)
-            .HasForeignKey(ev => ev.Id_Personal)
-            .OnDelete(DeleteBehavior.SetNull);
     }
 }

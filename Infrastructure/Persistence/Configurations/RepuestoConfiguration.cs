@@ -22,9 +22,35 @@ public class RepuestoConfiguration : IEntityTypeConfiguration<Repuesto>
             .HasColumnName("descripcion")
             .HasColumnType("text");
 
-        builder.Property(r => r.Stock)
+        builder.Property(r => r.CodigoRepuesto)
+            .HasColumnName("codigo_repuesto")
+            .HasMaxLength(50)
+            .IsRequired();
+
+        builder.Property(r => r.StockMinimo)
+            .HasColumnName("stock_minimo")
             .HasDefaultValue(0)
             .IsRequired();
+
+        builder.Property(r => r.StockActual)
+            .HasColumnName("stock_actual")
+            .HasDefaultValue(0)
+            .IsRequired();
+
+        builder.Property(r => r.Marca)
+            .HasColumnName("marca")
+            .HasMaxLength(100);
+
+        builder.Property(r => r.Modelo)
+            .HasColumnName("modelo")
+            .HasMaxLength(100);
+
+        builder.Property(r => r.Categoria)
+            .HasColumnName("categoria")
+            .HasMaxLength(100);
+
+        builder.HasIndex(r => r.CodigoRepuesto)
+            .IsUnique();
 
         builder.Property(r => r.Precio)
             .HasColumnName("precio")

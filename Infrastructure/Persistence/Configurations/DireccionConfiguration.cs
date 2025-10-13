@@ -17,11 +17,13 @@ public class DireccionConfiguration : IEntityTypeConfiguration<Direccion>
         builder.Property(d => d.Id_Ciudad)
             .HasColumnName("id_ciudad");
 
-        builder.Property(d => d.NumeroDireccion)
-            .HasConversion<NumeroDireccion>()
-            .HasColumnName("numero_direccion")
-            .HasMaxLength(100)
-            .IsRequired();
+        builder.OwnsOne(d => d.NumeroDireccion, numBuilder =>
+        {
+            numBuilder.Property(n => n.Value)
+                .HasColumnName("numero_direccion")
+                .HasMaxLength(100)
+                .IsRequired();
+        });
         
         builder.Property(d => d.Description)
             .HasColumnName("descripcion")

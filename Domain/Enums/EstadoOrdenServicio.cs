@@ -2,8 +2,10 @@ namespace Domain.Enums;
 
 public enum EstadoOrdenServicio
 {
-    Pendiente,
+    Recibida,
     EnProceso,
+    Pausada,
     Completada,
+    Entregada,
     Cancelada
 }

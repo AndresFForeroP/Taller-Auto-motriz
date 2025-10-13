@@ -5,13 +5,14 @@ namespace Domain.Entities;
 
 public class EspecificacionesVehiculo
 {
-    public Vin? Vin { get; set; }
-    public string? Matricula { get; set; }
-    public int Id_Vehiculo { get; set; }
-    public int Año { get; set; }
-    public int Kilometraje { get; set; }
+    public int Id { get; set; }
+    public int VehiculoId { get; set; }
+    public string? Motor { get; set; }
+    public string? Transmision { get; set; }
+    public string? Combustible { get; set; }
+    public decimal? Kilometraje { get; set; }
     public string? Estado { get; set; }
-    public ICollection<ClienteVehiculo>? ClientesVehiculos { get; set; }
+    
+    // Navigation properties
     public Vehiculo? Vehiculo { get; set; }
-    public ICollection<OrdenServicio>? OrdenesServicios { get; set; }
 }

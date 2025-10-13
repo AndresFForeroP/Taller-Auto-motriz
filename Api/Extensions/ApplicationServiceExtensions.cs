@@ -5,6 +5,7 @@ using Api.Helpers;
 using Api.Helpers.Errors;
 using Api.Services;
 using Application.Abstractions;
+using Application.Abstractions.Auth;
 using Domain.Entities.Auth;
 using FluentValidation;
 using Infrastructure.UnitOfWork;
@@ -12,6 +13,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
+using AspNetCoreRateLimit;
 
 namespace Api.Extensions;
 
@@ -22,34 +24,66 @@ public static class ApplicationServiceExtensions
 
         services.AddCors(options =>
         {
-            HashSet<String> allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-            {
-                "https://app.ejemplo.com",
-                "https://admin.ejemplo.com"
-            };
+            // Política para desarrollo - más permisiva
             options.AddPolicy("CorsPolicy", builder =>
-                builder.AllowAnyOrigin()   //WithOrigins("https://dominio.com")
-                .AllowAnyMethod()          //WithMethods("GET","POST")
-                .AllowAnyHeader());        //WithHeaders("accept","content-type")
+                builder.AllowAnyOrigin()   // Permite cualquier origen en desarrollo
+                .AllowAnyMethod()          // Permite GET, POST, PUT, DELETE, etc.
+                .AllowAnyHeader());        // Permite cualquier header
 
-            options.AddPolicy("CorsPolicyUrl", builder =>
-                builder.WithOrigins("https://localhost:4200", "https://localhost:5500")
-                .AllowAnyMethod()          //WithMethods("GET","POST")
-                .AllowAnyHeader());
+            // Política específica para frontend en desarrollo
+            options.AddPolicy("FrontendDev", builder =>
+                builder.WithOrigins(
+                    "http://localhost:3000",  // React/Next.js
+                    "http://localhost:4200",  // Angular
+                    "http://localhost:5173",  // Vite
+                    "http://localhost:8080",  // Vue.js
+                    "http://127.0.0.1:3000",
+                    "http://127.0.0.1:4200",
+                    "http://127.0.0.1:5173",
+                    "http://127.0.0.1:8080"
+                )
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .AllowCredentials());     // Permite cookies/autenticación
 
-            options.AddPolicy("Dinamica", builder =>
-                builder.SetIsOriginAllowed(origin => allowed.Contains(origin))
-                .WithMethods("GET", "POST")
-                .WithHeaders("Content-Type", "Authorization"));       
+            // Política para producción (más restrictiva)
+            options.AddPolicy("Production", builder =>
+                builder.WithOrigins("https://tu-dominio.com")
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .AllowCredentials());
         });
     public static void AddApplicationServices(this IServiceCollection services)
     {
         services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
         services.AddScoped<IUserService, UserService>();
         
+        // Servicios de Autenticación
+        services.AddScoped<IUsuarioService, Infrastructure.Services.Auth.UsuarioService>();
+        services.AddScoped<IRolService, Infrastructure.Services.Auth.RolService>();
+        
         services.AddScoped<IUnitOfWork, UnitOfWork>();
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
-        services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+        
+        // Repositorios
+        services.AddScoped<IClienteRepository, Infrastructure.Persistence.Repositories.ClienteRepository>();
+        services.AddScoped<IVehiculoRepository, Infrastructure.Persistence.Repositories.VehiculoRepository>();
+        services.AddScoped<IOrdenServicioRepository, Infrastructure.Persistence.Repositories.OrdenServicioRepository>();
+        services.AddScoped<IRepuestoRepository, Infrastructure.Persistence.Repositories.RepuestoRepository>();
+        services.AddScoped<IPersonalRepository, Infrastructure.Persistence.Repositories.PersonalRepository>();
+        services.AddScoped<IFacturaRepository, Infrastructure.Persistence.Repositories.FacturaRepository>();
+        services.AddScoped<IPaisRepository, Infrastructure.Persistence.Repositories.PaisRepository>();
+        services.AddScoped<IDepartamentoRepository, Infrastructure.Persistence.Repositories.DepartamentoRepository>();
+        services.AddScoped<ICiudadRepository, Infrastructure.Persistence.Repositories.CiudadRepository>();
+        services.AddScoped<IDireccionRepository, Infrastructure.Persistence.Repositories.DireccionRepository>();
+        services.AddScoped<IDetalleOrdenRepository, Infrastructure.Persistence.Repositories.DetalleOrdenRepository>();
+        services.AddScoped<IAuditoriaRepository, Infrastructure.Persistence.Repositories.AuditoriaRepository>();
+        services.AddScoped<IDocumentoRepository, Infrastructure.Persistence.Repositories.DocumentoRepository>();
+        services.AddScoped<IEspecificacionesVehiculoRepository, Infrastructure.Persistence.Repositories.EspecificacionesVehiculoRepository>();
+        services.AddScoped<IClienteVehiculoRepository, Infrastructure.Persistence.Repositories.ClienteVehiculoRepository>();
+        
+        // MediatR y Validaciones
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Application.AssemblyReference).Assembly));
+        services.AddValidatorsFromAssembly(typeof(Application.AssemblyReference).Assembly);
         services.AddAutoMapper(typeof(Program).Assembly);
      
     }

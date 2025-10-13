@@ -41,14 +41,14 @@ public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
 
         builder.Property(e => e.CreatedAt)
             .HasColumnName("created_at")
-            .HasColumnType("datetime")
-            .HasDefaultValueSql("CURRENT_TIMESTAMP")
+            .HasColumnType("timestamp with time zone")
+            .HasDefaultValueSql("NOW()")
             .ValueGeneratedOnAdd();
 
         builder.Property(e => e.UpdatedAt)
             .HasColumnName("updated_at")
-            .HasColumnType("datetime")
-            .HasDefaultValueSql("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")
+            .HasColumnType("timestamp with time zone")
+            .HasDefaultValueSql("NOW()")
             .ValueGeneratedOnAddOrUpdate();
 
         // Relación One-to-Many con Rol

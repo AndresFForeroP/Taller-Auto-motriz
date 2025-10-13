@@ -19,14 +19,12 @@ public class ClienteConfiguration : IEntityTypeConfiguration<Cliente>
             .HasMaxLength(100)
             .IsRequired();
 
-        builder.OwnsOne(c => c.Email, Email =>
+        builder.OwnsOne(c => c.Email, emailBuilder =>
             {
-                Email.Property(n => n.Value)
+                emailBuilder.Property(e => e.Value)
                       .HasColumnName("correo")
                       .HasMaxLength(100)
                       .IsRequired();
-                Email.HasIndex(n => n.Value)
-                .IsUnique();
             });
 
         builder.Property(c => c.Contrasenia)
@@ -41,8 +39,13 @@ public class ClienteConfiguration : IEntityTypeConfiguration<Cliente>
         builder.Property(c => c.Id_Direccion)
             .HasColumnName("id_direccion");
 
-        builder.Property(c => c.Documento)
+        builder.Property(c => c.Id_Documento)
             .HasColumnName("id_documento");
+
+        builder.Property(c => c.FechaRegistro)
+            .HasColumnName("fecha_registro")
+            .HasDefaultValueSql("CURRENT_TIMESTAMP")
+            .IsRequired();
 
         builder.HasOne(c => c.Documento)
             .WithOne(d => d.Cliente)
@@ -51,7 +54,7 @@ public class ClienteConfiguration : IEntityTypeConfiguration<Cliente>
 
         builder.HasMany(c => c.OrdenesServicios)
             .WithOne(os => os.Cliente)
-            .HasForeignKey(os => os.Id_Cliente)
+            .HasForeignKey(os => os.ClienteId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(c => c.ClientesVehiculos)

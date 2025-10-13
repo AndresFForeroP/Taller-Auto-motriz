@@ -6,7 +6,7 @@ public class DetalleOrden
 {
     public int Id { get; set; }
     public int Id_OrdenServicio { get; set; }
-    public string? Id_Repuesto { get; set; }
+    public int Id_Repuesto { get; set; }
     public int Cantidad { get; set; }
     public decimal Precio { get; set; }
     public Repuesto? Repuesto { get; set; }

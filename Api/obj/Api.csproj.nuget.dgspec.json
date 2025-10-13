@@ -1,36 +1,37 @@
 {
   "format": 1,
   "restore": {
-    "/workspaces/taller/Api/Api.csproj": {}
+    "/home/jm/developnet/taller/Api/Api.csproj": {}
   },
   "projects": {
-    "/workspaces/taller/Api/Api.csproj": {
+    "/home/jm/developnet/taller/Api/Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/taller/Api/Api.csproj",
+        "projectUniqueName": "/home/jm/developnet/taller/Api/Api.csproj",
         "projectName": "Api",
-        "projectPath": "/workspaces/taller/Api/Api.csproj",
-        "packagesPath": "/home/vscode/.nuget/packages/",
-        "outputPath": "/workspaces/taller/Api/obj/",
+        "projectPath": "/home/jm/developnet/taller/Api/Api.csproj",
+        "packagesPath": "/home/jm/.nuget/packages/",
+        "outputPath": "/home/jm/developnet/taller/Api/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/vscode/.nuget/NuGet/NuGet.Config"
+          "/home/jm/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
+          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "/workspaces/taller/Application/Application.csproj": {
-                "projectPath": "/workspaces/taller/Application/Application.csproj"
+              "/home/jm/developnet/taller/Application/Application.csproj": {
+                "projectPath": "/home/jm/developnet/taller/Application/Application.csproj"
               },
-              "/workspaces/taller/Infrastructure/Infrastructure.csproj": {
-                "projectPath": "/workspaces/taller/Infrastructure/Infrastructure.csproj"
+              "/home/jm/developnet/taller/Infrastructure/Infrastructure.csproj": {
+                "projectPath": "/home/jm/developnet/taller/Infrastructure/Infrastructure.csproj"
               }
             }
           }
@@ -45,12 +46,16 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
+            "AspNetCoreRateLimit": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            },
             "AutoMapper": {
               "target": "Package",
               "version": "[12.0.1, )"
@@ -88,6 +93,10 @@
             "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
               "version": "[9.0.4, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[9.0.6, )"
             }
           },
           "imports": [
@@ -109,34 +118,35 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/9.0.110/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/workspaces/taller/Application/Application.csproj": {
+    "/home/jm/developnet/taller/Application/Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/taller/Application/Application.csproj",
+        "projectUniqueName": "/home/jm/developnet/taller/Application/Application.csproj",
         "projectName": "Application",
-        "projectPath": "/workspaces/taller/Application/Application.csproj",
-        "packagesPath": "/home/vscode/.nuget/packages/",
-        "outputPath": "/workspaces/taller/Application/obj/",
+        "projectPath": "/home/jm/developnet/taller/Application/Application.csproj",
+        "packagesPath": "/home/jm/.nuget/packages/",
+        "outputPath": "/home/jm/developnet/taller/Application/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/vscode/.nuget/NuGet/NuGet.Config"
+          "/home/jm/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
+          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "/workspaces/taller/Domain/Domain.csproj": {
-                "projectPath": "/workspaces/taller/Domain/Domain.csproj"
+              "/home/jm/developnet/taller/Domain/Domain.csproj": {
+                "projectPath": "/home/jm/developnet/taller/Domain/Domain.csproj"
               }
             }
           }
@@ -151,7 +161,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net9.0": {
@@ -160,6 +170,10 @@
             "AutoMapper": {
               "target": "Package",
               "version": "[12.0.1, )"
+            },
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.0.3, )"
             },
             "FluentValidation": {
               "target": "Package",
@@ -186,26 +200,27 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/9.0.110/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/workspaces/taller/Domain/Domain.csproj": {
+    "/home/jm/developnet/taller/Domain/Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/taller/Domain/Domain.csproj",
+        "projectUniqueName": "/home/jm/developnet/taller/Domain/Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "/workspaces/taller/Domain/Domain.csproj",
-        "packagesPath": "/home/vscode/.nuget/packages/",
-        "outputPath": "/workspaces/taller/Domain/obj/",
+        "projectPath": "/home/jm/developnet/taller/Domain/Domain.csproj",
+        "packagesPath": "/home/jm/.nuget/packages/",
+        "outputPath": "/home/jm/developnet/taller/Domain/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/vscode/.nuget/NuGet/NuGet.Config"
+          "/home/jm/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
+          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -224,7 +239,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net9.0": {
@@ -245,37 +260,38 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/9.0.110/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/workspaces/taller/Infrastructure/Infrastructure.csproj": {
+    "/home/jm/developnet/taller/Infrastructure/Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/taller/Infrastructure/Infrastructure.csproj",
+        "projectUniqueName": "/home/jm/developnet/taller/Infrastructure/Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "/workspaces/taller/Infrastructure/Infrastructure.csproj",
-        "packagesPath": "/home/vscode/.nuget/packages/",
-        "outputPath": "/workspaces/taller/Infrastructure/obj/",
+        "projectPath": "/home/jm/developnet/taller/Infrastructure/Infrastructure.csproj",
+        "packagesPath": "/home/jm/.nuget/packages/",
+        "outputPath": "/home/jm/developnet/taller/Infrastructure/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/vscode/.nuget/NuGet/NuGet.Config"
+          "/home/jm/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
+          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "/workspaces/taller/Application/Application.csproj": {
-                "projectPath": "/workspaces/taller/Application/Application.csproj"
+              "/home/jm/developnet/taller/Application/Application.csproj": {
+                "projectPath": "/home/jm/developnet/taller/Application/Application.csproj"
               },
-              "/workspaces/taller/Domain/Domain.csproj": {
-                "projectPath": "/workspaces/taller/Domain/Domain.csproj"
+              "/home/jm/developnet/taller/Domain/Domain.csproj": {
+                "projectPath": "/home/jm/developnet/taller/Domain/Domain.csproj"
               }
             }
           }
@@ -290,7 +306,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net9.0": {
@@ -321,7 +337,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/9.0.110/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

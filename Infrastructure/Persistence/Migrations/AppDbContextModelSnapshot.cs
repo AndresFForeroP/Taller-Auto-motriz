@@ -22,6 +22,44 @@ namespace Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Domain.Entities.Auditoria", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Detalle")
+                        .HasColumnType("text")
+                        .HasColumnName("detalle");
+
+                    b.Property<string>("EntidadAfectada")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("entidad_afectada");
+
+                    b.Property<int?>("Id_Personal")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_personal");
+
+                    b.Property<DateTime>("MarcaTiempo")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("marca_tiempo");
+
+                    b.Property<string>("TipoAccion")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("tipo_accion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id_Personal");
+
+                    b.ToTable("auditoria", (string)null);
+                });
+
             modelBuilder.Entity("Domain.Entities.Auth.RefreshToken", b =>
                 {
                     b.Property<int>("Id")
@@ -69,9 +107,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("date")
-                        .HasColumnName("createdAt")
-                        .HasDefaultValueSql("CURRENT_DATE");
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("NOW()");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -86,16 +124,16 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("date")
-                        .HasColumnName("updatedAt")
-                        .HasDefaultValueSql("CURRENT_DATE");
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("NOW()");
 
                     b.HasKey("Id");
 
                     b.ToTable("rols", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.Entities.Auth.UserMember", b =>
+            modelBuilder.Entity("Domain.Entities.Auth.Usuario", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -106,102 +144,925 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("date")
-                        .HasColumnName("createdAt")
-                        .HasDefaultValueSql("CURRENT_DATE");
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("NOW()");
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("email");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nombre");
 
                     b.Property<string>("Password")
                         .IsRequired()
                         .HasMaxLength(255)
-                        .HasColumnType("varchar");
+                        .HasColumnType("varchar")
+                        .HasColumnName("password");
+
+                    b.Property<int>("RolId")
+                        .HasColumnType("integer")
+                        .HasColumnName("rol_id");
 
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("date")
-                        .HasColumnName("updatedAt")
-                        .HasDefaultValueSql("CURRENT_DATE");
-
-                    b.Property<string>("Username")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("name");
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("NOW()");
 
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("users_members", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.Auth.UserMemberRol", b =>
-                {
-                    b.Property<int>("UserMemberId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("RolId")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("UserMemberId", "RolId");
-
                     b.HasIndex("RolId");
 
-                    b.ToTable("users_rols", (string)null);
+                    b.ToTable("usuarios", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Ciudad", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Id_Departamento")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_departamento");
+
+                    b.Property<string>("NombreCiudad")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("nombre_ciudad");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id_Departamento");
+
+                    b.ToTable("ciudad", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Cliente", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Apellido")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Contrasenia")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("contrasenia");
+
+                    b.Property<DateTime>("FechaRegistro")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_registro")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<int?>("Id_Direccion")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_direccion");
+
+                    b.Property<int?>("Id_Documento")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_documento");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nombre");
+
+                    b.Property<string>("Telefono")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("telefono");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id_Direccion")
+                        .IsUnique();
+
+                    b.HasIndex("Id_Documento")
+                        .IsUnique();
+
+                    b.ToTable("cliente", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.ClienteVehiculo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Id_Cliente")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_cliente");
+
+                    b.Property<int>("Id_Vehiculo")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_vehiculo");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id_Cliente");
+
+                    b.HasIndex("Id_Vehiculo");
+
+                    b.ToTable("cliente_vehiculo", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Departamento", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Id_Pais")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_pais");
+
+                    b.Property<string>("NombreDepartamento")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("nombre_departamento");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id_Pais");
+
+                    b.ToTable("departamento", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.DetalleOrden", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("integer")
+                        .HasColumnName("cantidad");
+
+                    b.Property<int>("Id_OrdenServicio")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_ordenservicio");
+
+                    b.Property<int>("Id_Repuesto")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_repuesto");
+
+                    b.Property<decimal>("Precio")
+                        .HasColumnType("decimal(10,2)")
+                        .HasColumnName("precio");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id_OrdenServicio");
+
+                    b.HasIndex("Id_Repuesto");
+
+                    b.ToTable("detalleorden", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Direccion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text")
+                        .HasColumnName("descripcion");
+
+                    b.Property<int>("Id_Ciudad")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_ciudad");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id_Ciudad");
+
+                    b.ToTable("direccion", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Documento", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Numero")
+                        .IsRequired()
+                        .HasMaxLength(25)
+                        .HasColumnType("character varying(25)")
+                        .HasColumnName("numero");
+
+                    b.Property<string>("TipoDocumento")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("tipo");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("documento", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.EspecificacionesVehiculo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Combustible")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("combustible");
+
+                    b.Property<string>("Estado")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("estado");
+
+                    b.Property<decimal?>("Kilometraje")
+                        .HasColumnType("decimal(10,2)")
+                        .HasColumnName("kilometraje");
+
+                    b.Property<string>("Motor")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("motor");
+
+                    b.Property<string>("Transmision")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("transmision");
+
+                    b.Property<int>("VehiculoId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vehiculo_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VehiculoId")
+                        .IsUnique();
+
+                    b.ToTable("especificacionesvehiculo", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Factura", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("FechaEmision")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_emision");
+
+                    b.Property<decimal?>("Iva")
+                        .HasColumnType("decimal(10,2)")
+                        .HasColumnName("iva");
+
+                    b.Property<decimal>("MontoTotal")
+                        .HasColumnType("decimal(10,2)")
+                        .HasColumnName("monto_total");
+
+                    b.Property<string>("Numero")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("numero");
+
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("observaciones");
+
+                    b.Property<int>("OrdenServicioId")
+                        .HasColumnType("integer")
+                        .HasColumnName("orden_servicio_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Numero")
+                        .IsUnique();
+
+                    b.HasIndex("OrdenServicioId")
+                        .IsUnique();
+
+                    b.ToTable("factura", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.OrdenServicio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cliente_id");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("descripcion");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("estado");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_creacion")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<DateTime?>("FechaEntrega")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_entrega");
+
+                    b.Property<DateTime?>("FechaEstimadaEntrega")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_estimada_entrega");
+
+                    b.Property<decimal?>("MontoEstimado")
+                        .HasColumnType("decimal(10,2)")
+                        .HasColumnName("monto_estimado");
+
+                    b.Property<decimal?>("MontoFinal")
+                        .HasColumnType("decimal(10,2)")
+                        .HasColumnName("monto_final");
+
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("observaciones");
+
+                    b.Property<int?>("PersonalId")
+                        .HasColumnType("integer")
+                        .HasColumnName("personal_id");
+
+                    b.Property<string>("TipoOrdenServicio")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("tipo_orden_servicio");
+
+                    b.Property<int>("VehiculoId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vehiculo_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("PersonalId");
+
+                    b.HasIndex("VehiculoId");
+
+                    b.ToTable("ordenservicio", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Pais", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("NombrePais")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("nombre_pais");
+
+                    b.Property<string>("Prefijo")
+                        .HasMaxLength(25)
+                        .HasColumnType("character varying(25)")
+                        .HasColumnName("prefijo");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("pais", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Personal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Apellido")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Contrasenia")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("contrasenia");
+
+                    b.Property<DateTime>("FechaIngreso")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nombre");
+
+                    b.Property<string>("Rol")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("rol");
+
+                    b.Property<decimal?>("Salario")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Telefono")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("personal", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Repuesto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Categoria")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("categoria");
+
+                    b.Property<string>("CodigoRepuesto")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("codigo_repuesto");
+
+                    b.Property<string>("Descripcion")
+                        .HasColumnType("text")
+                        .HasColumnName("descripcion");
+
+                    b.Property<string>("Marca")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("marca");
+
+                    b.Property<string>("Modelo")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("modelo");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("nombre");
+
+                    b.Property<decimal>("Precio")
+                        .HasColumnType("decimal(10,2)")
+                        .HasColumnName("precio");
+
+                    b.Property<int>("StockActual")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("stock_actual");
+
+                    b.Property<int>("StockMinimo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("stock_minimo");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CodigoRepuesto")
+                        .IsUnique();
+
+                    b.ToTable("repuesto", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Vehiculo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Año")
+                        .HasColumnType("integer")
+                        .HasColumnName("año");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("color");
+
+                    b.Property<string>("Marca")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("marca");
+
+                    b.Property<string>("Modelo")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("modelo");
+
+                    b.Property<string>("NumeroPlaca")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("numero_placa");
+
+                    b.Property<string>("TipoVehiculo")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("tipo");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("vehiculo", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Auditoria", b =>
+                {
+                    b.HasOne("Domain.Entities.Personal", "Personal")
+                        .WithMany("Auditorias")
+                        .HasForeignKey("Id_Personal")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Personal");
                 });
 
             modelBuilder.Entity("Domain.Entities.Auth.RefreshToken", b =>
                 {
-                    b.HasOne("Domain.Entities.Auth.UserMember", "UserMember")
+                    b.HasOne("Domain.Entities.Auth.Usuario", "Usuario")
                         .WithMany("RefreshTokens")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("UserMember");
+                    b.Navigation("Usuario");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Auth.UserMemberRol", b =>
+            modelBuilder.Entity("Domain.Entities.Auth.Usuario", b =>
                 {
                     b.HasOne("Domain.Entities.Auth.Rol", "Rol")
-                        .WithMany("UserMemberRols")
+                        .WithMany("Usuarios")
                         .HasForeignKey("RolId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Domain.Entities.Auth.UserMember", "UserMembers")
-                        .WithMany("UserMemberRols")
-                        .HasForeignKey("UserMemberId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Rol");
+                });
 
-                    b.Navigation("UserMembers");
+            modelBuilder.Entity("Domain.Entities.Ciudad", b =>
+                {
+                    b.HasOne("Domain.Entities.Departamento", "Departamento")
+                        .WithMany("Ciudades")
+                        .HasForeignKey("Id_Departamento")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Departamento");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Cliente", b =>
+                {
+                    b.HasOne("Domain.Entities.Direccion", "Direccion")
+                        .WithOne("Cliente")
+                        .HasForeignKey("Domain.Entities.Cliente", "Id_Direccion")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.Entities.Documento", "Documento")
+                        .WithOne("Cliente")
+                        .HasForeignKey("Domain.Entities.Cliente", "Id_Documento")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.OwnsOne("Domain.ValueObjects.Email", "Email", b1 =>
+                        {
+                            b1.Property<int>("ClienteId")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasMaxLength(100)
+                                .HasColumnType("character varying(100)")
+                                .HasColumnName("correo");
+
+                            b1.HasKey("ClienteId");
+
+                            b1.ToTable("cliente");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ClienteId");
+                        });
+
+                    b.Navigation("Direccion");
+
+                    b.Navigation("Documento");
+
+                    b.Navigation("Email")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Entities.ClienteVehiculo", b =>
+                {
+                    b.HasOne("Domain.Entities.Cliente", "Cliente")
+                        .WithMany("ClientesVehiculos")
+                        .HasForeignKey("Id_Cliente")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.Vehiculo", "Vehiculo")
+                        .WithMany("ClientesVehiculos")
+                        .HasForeignKey("Id_Vehiculo")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Vehiculo");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Departamento", b =>
+                {
+                    b.HasOne("Domain.Entities.Pais", "Pais")
+                        .WithMany("Departamentos")
+                        .HasForeignKey("Id_Pais")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Pais");
+                });
+
+            modelBuilder.Entity("Domain.Entities.DetalleOrden", b =>
+                {
+                    b.HasOne("Domain.Entities.OrdenServicio", "OrdenServicio")
+                        .WithMany("DetallesOrdenes")
+                        .HasForeignKey("Id_OrdenServicio")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.Repuesto", "Repuesto")
+                        .WithMany("DetallesOrdenes")
+                        .HasForeignKey("Id_Repuesto")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("OrdenServicio");
+
+                    b.Navigation("Repuesto");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Direccion", b =>
+                {
+                    b.HasOne("Domain.Entities.Ciudad", "Ciudad")
+                        .WithMany("Direcciones")
+                        .HasForeignKey("Id_Ciudad")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.OwnsOne("Domain.ValueObjects.NumeroDireccion", "NumeroDireccion", b1 =>
+                        {
+                            b1.Property<int>("DireccionId")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasMaxLength(100)
+                                .HasColumnType("character varying(100)")
+                                .HasColumnName("numero_direccion");
+
+                            b1.HasKey("DireccionId");
+
+                            b1.ToTable("direccion");
+
+                            b1.WithOwner()
+                                .HasForeignKey("DireccionId");
+                        });
+
+                    b.Navigation("Ciudad");
+
+                    b.Navigation("NumeroDireccion");
+                });
+
+            modelBuilder.Entity("Domain.Entities.EspecificacionesVehiculo", b =>
+                {
+                    b.HasOne("Domain.Entities.Vehiculo", "Vehiculo")
+                        .WithOne("EspecificacionesVehiculo")
+                        .HasForeignKey("Domain.Entities.EspecificacionesVehiculo", "VehiculoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Vehiculo");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Factura", b =>
+                {
+                    b.HasOne("Domain.Entities.OrdenServicio", "OrdenServicio")
+                        .WithOne("Factura")
+                        .HasForeignKey("Domain.Entities.Factura", "OrdenServicioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("OrdenServicio");
+                });
+
+            modelBuilder.Entity("Domain.Entities.OrdenServicio", b =>
+                {
+                    b.HasOne("Domain.Entities.Cliente", "Cliente")
+                        .WithMany("OrdenesServicios")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.Personal", "Personal")
+                        .WithMany("OrdenesServicios")
+                        .HasForeignKey("PersonalId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.Entities.Vehiculo", "Vehiculo")
+                        .WithMany("OrdenesServicios")
+                        .HasForeignKey("VehiculoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Personal");
+
+                    b.Navigation("Vehiculo");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Personal", b =>
+                {
+                    b.OwnsOne("Domain.ValueObjects.Email", "Email", b1 =>
+                        {
+                            b1.Property<int>("PersonalId")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasMaxLength(100)
+                                .HasColumnType("character varying(100)")
+                                .HasColumnName("email");
+
+                            b1.HasKey("PersonalId");
+
+                            b1.ToTable("personal");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PersonalId");
+                        });
+
+                    b.Navigation("Email")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Entities.Vehiculo", b =>
+                {
+                    b.OwnsOne("Domain.ValueObjects.Vin", "Vin", b1 =>
+                        {
+                            b1.Property<int>("VehiculoId")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasMaxLength(17)
+                                .HasColumnType("character varying(17)")
+                                .HasColumnName("vin");
+
+                            b1.HasKey("VehiculoId");
+
+                            b1.ToTable("vehiculo");
+
+                            b1.WithOwner()
+                                .HasForeignKey("VehiculoId");
+                        });
+
+                    b.Navigation("Vin")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Entities.Auth.Rol", b =>
                 {
-                    b.Navigation("UserMemberRols");
+                    b.Navigation("Usuarios");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Auth.UserMember", b =>
+            modelBuilder.Entity("Domain.Entities.Auth.Usuario", b =>
                 {
                     b.Navigation("RefreshTokens");
+                });
 
-                    b.Navigation("UserMemberRols");
+            modelBuilder.Entity("Domain.Entities.Ciudad", b =>
+                {
+                    b.Navigation("Direcciones");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Cliente", b =>
+                {
+                    b.Navigation("ClientesVehiculos");
+
+                    b.Navigation("OrdenesServicios");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Departamento", b =>
+                {
+                    b.Navigation("Ciudades");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Direccion", b =>
+                {
+                    b.Navigation("Cliente");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Documento", b =>
+                {
+                    b.Navigation("Cliente");
+                });
+
+            modelBuilder.Entity("Domain.Entities.OrdenServicio", b =>
+                {
+                    b.Navigation("DetallesOrdenes");
+
+                    b.Navigation("Factura");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Pais", b =>
+                {
+                    b.Navigation("Departamentos");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Personal", b =>
+                {
+                    b.Navigation("Auditorias");
+
+                    b.Navigation("OrdenesServicios");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Repuesto", b =>
+                {
+                    b.Navigation("DetallesOrdenes");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Vehiculo", b =>
+                {
+                    b.Navigation("ClientesVehiculos");
+
+                    b.Navigation("EspecificacionesVehiculo");
+
+                    b.Navigation("OrdenesServicios");
                 });
 #pragma warning restore 612, 618
         }
