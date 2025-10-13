@@ -10,5 +10,5 @@ public class Direccion
     public NumeroDireccion? NumeroDireccion { get; set; }
     public string? Description { get; set; }
     public Ciudad? Ciudad { get; set; }
-    public Usuario? Usuario { get; set; } 
+    public Cliente? Cliente { get; set; } 
 }

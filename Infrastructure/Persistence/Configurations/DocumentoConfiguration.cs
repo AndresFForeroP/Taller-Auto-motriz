@@ -23,9 +23,9 @@ public class DocumentoConfiguration : IEntityTypeConfiguration<Documento>
             .HasConversion<string>()
             .IsRequired();
 
-        builder.HasOne(d => d.Usuario)
+        builder.HasOne(d => d.Cliente)
             .WithOne(c => c.Documento)
-            .HasForeignKey<Usuario>(c => c.Id_Documento)
+            .HasForeignKey<Cliente>(c => c.Id_Documento)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

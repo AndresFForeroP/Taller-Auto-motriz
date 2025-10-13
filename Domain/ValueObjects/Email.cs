@@ -17,9 +17,4 @@ public class Email
         }
 
         public override string ToString() => Value;
-
-    public static implicit operator Email(string v)
-    {
-        throw new NotImplementedException();
-    }
 }

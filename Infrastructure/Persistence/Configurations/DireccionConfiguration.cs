@@ -34,9 +34,9 @@ public class DireccionConfiguration : IEntityTypeConfiguration<Direccion>
             .HasForeignKey(d => d.Id_Ciudad)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(d => d.Usuario)
+        builder.HasOne(d => d.Cliente)
             .WithOne(c => c.Direccion)
-            .HasForeignKey<Usuario>(c => c.Id_Direccion)
+            .HasForeignKey<Cliente>(c => c.Id_Direccion)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

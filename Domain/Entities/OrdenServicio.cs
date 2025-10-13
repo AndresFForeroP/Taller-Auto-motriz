@@ -19,9 +19,11 @@ public class OrdenServicio
     public decimal? MontoEstimado { get; set; }
     public decimal? MontoFinal { get; set; }
     public string? Observaciones { get; set; }
-    public Usuario? Cliente { get; set; }
+    
+    // Navigation properties
+    public Cliente? Cliente { get; set; }
     public Vehiculo? Vehiculo { get; set; }
-    public Usuario? Personal { get; set; }
+    public Personal? Personal { get; set; }
     public ICollection<DetalleOrden>? DetallesOrdenes { get; set; }
     public Factura? Factura { get; set; }
 }

@@ -66,6 +66,8 @@ public class OrdenServicioConfiguration : IEntityTypeConfiguration<OrdenServicio
             .HasColumnName("observaciones")
             .HasMaxLength(1000);
 
+
+        // Relaciones
         builder.HasOne(os => os.Cliente)
             .WithMany(c => c.OrdenesServicios)
             .HasForeignKey(os => os.ClienteId)
@@ -76,11 +78,12 @@ public class OrdenServicioConfiguration : IEntityTypeConfiguration<OrdenServicio
             .HasForeignKey(os => os.VehiculoId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(os => os.Personal)
-            .WithMany(p => p.OrdenesServicios)
-            .HasForeignKey(os => os.PersonalId)
-            .OnDelete(DeleteBehavior.Restrict)
-            .IsRequired(false);
+        // Comentado temporalmente hasta crear la tabla Personal
+        // builder.HasOne(os => os.Personal)
+        //     .WithMany(p => p.OrdenesServicios)
+        //     .HasForeignKey(os => os.PersonalId)
+        //     .OnDelete(DeleteBehavior.Restrict)
+        //     .IsRequired(false);
 
         builder.HasMany(os => os.DetallesOrdenes)
             .WithOne(dto => dto.OrdenServicio)

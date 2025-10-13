@@ -11,5 +11,7 @@ public class Factura
     public decimal MontoTotal { get; set; }
     public decimal? Iva { get; set; }
     public string? Observaciones { get; set; }
+    
+    // Navigation properties
     public OrdenServicio? OrdenServicio { get; set; }
 }

@@ -37,6 +37,8 @@ public class EspecificacionesVehiculoConfiguration : IEntityTypeConfiguration<Es
         builder.Property(ev => ev.Estado)
             .HasColumnName("estado")
             .HasMaxLength(50);
+
+        // Relación con Vehiculo (One-to-One)
         builder.HasOne(ev => ev.Vehiculo)
             .WithOne(v => v.EspecificacionesVehiculo)
             .HasForeignKey<EspecificacionesVehiculo>(ev => ev.VehiculoId)

@@ -12,6 +12,7 @@ public class EspecificacionesVehiculo
     public string? Combustible { get; set; }
     public decimal? Kilometraje { get; set; }
     public string? Estado { get; set; }
-
+    
+    // Navigation properties
     public Vehiculo? Vehiculo { get; set; }
 }
