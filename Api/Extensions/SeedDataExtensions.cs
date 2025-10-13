@@ -14,66 +14,110 @@ public static class SeedDataExtensions
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         var passwordHasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<Usuario>>();
 
-
         if (!await context.Rols.AnyAsync())
         {
             var roles = new List<Rol>
             {
                 new() { Name = AutoTallerRoles.Admin, Description = "Administrador del taller", CreatedAt = DateTime.UtcNow },
                 new() { Name = AutoTallerRoles.Mecanico, Description = "Mecánico del taller", CreatedAt = DateTime.UtcNow },
-                new() { Name = AutoTallerRoles.Recepcionista, Description = "Recepcionista del taller", CreatedAt = DateTime.UtcNow }
+                new() { Name = AutoTallerRoles.Recepcionista, Description = "Recepcionista del taller", CreatedAt = DateTime.UtcNow },
+                new() { Name = "Cliente", Description = "Cliente del taller", CreatedAt = DateTime.UtcNow }
             };
-
             await context.Rols.AddRangeAsync(roles);
             await context.SaveChangesAsync();
         }
 
-
         if (!await context.Usuarios.AnyAsync())
         {
             var roles = await context.Rols.AsNoTracking().ToListAsync();
-            var adminRole = roles.First(r => r.Name == AutoTallerRoles.Admin);
-            var mecanicoRole = roles.First(r => r.Name == AutoTallerRoles.Mecanico);
-            var recepcionistaRole = roles.First(r => r.Name == AutoTallerRoles.Recepcionista);
+            var clienteRole = roles.FirstOrDefault(r => r.Name == "Cliente");
+            var adminRole = roles.FirstOrDefault(r => r.Name == AutoTallerRoles.Admin);
 
             var adminUser = new Usuario
             {
                 Nombre = "Administrador",
                 Email = "admin@taller.com",
-                RolId = adminRole.Id,
+                RolId = adminRole?.Id ?? clienteRole?.Id ?? 0,
                 CreatedAt = DateTime.UtcNow
             };
             adminUser.Password = passwordHasher.HashPassword(adminUser, "Admin123!");
-        
-            var mecanicoUser = new Usuario
+
+            var pedroUser = new Usuario
+            {
+                Nombre = "Pedro",
+                Email = "pmecanico@taller.com",
+                RolId = clienteRole?.Id ?? 0,
+                CreatedAt = DateTime.UtcNow
+            };
+            pedroUser.Password = passwordHasher.HashPassword(pedroUser, "Mecanico123!");
+
+            var anaUser = new Usuario
+            {
+                Nombre = "Ana",
+                Email = "arecepcion@taller.com",
+                RolId = clienteRole?.Id ?? 0,
+                CreatedAt = DateTime.UtcNow
+            };
+            anaUser.Password = passwordHasher.HashPassword(anaUser, "Recepcionista123!");
+
+            var juanUser = new Usuario
             {
                 Nombre = "Juan Pérez",
                 Email = "mecanico@taller.com",
-                RolId = mecanicoRole.Id,
+                RolId = clienteRole?.Id ?? 0,
                 CreatedAt = DateTime.UtcNow
             };
-            mecanicoUser.Password = passwordHasher.HashPassword(mecanicoUser, "Mecanico123!");
-            
-            var mecanico2User = new Usuario
+            juanUser.Password = passwordHasher.HashPassword(juanUser, "Mecanico123!");
+
+            var carlosUser = new Usuario
             {
                 Nombre = "Carlos López",
                 Email = "mecanico2@taller.com",
-                RolId = mecanicoRole.Id,
+                RolId = clienteRole?.Id ?? 0,
                 CreatedAt = DateTime.UtcNow
             };
-            mecanico2User.Password = passwordHasher.HashPassword(mecanico2User, "Mecanico2023!");
-            
-            var recepcionistaUser = new Usuario
+            carlosUser.Password = passwordHasher.HashPassword(carlosUser, "Mecanico2023!");
+
+            var mariaUser = new Usuario
             {
                 Nombre = "María García",
                 Email = "recepcionista@taller.com",
-                RolId = recepcionistaRole.Id,
+                RolId = clienteRole?.Id ?? 0,
                 CreatedAt = DateTime.UtcNow
             };
-            recepcionistaUser.Password = passwordHasher.HashPassword(recepcionistaUser, "Recepcionista123!");
+            mariaUser.Password = passwordHasher.HashPassword(mariaUser, "Recepcionista123!");
+
+            // Clientes genéricos de prueba
+            var cliente1 = new Usuario
+            {
+                Nombre = "Cliente Genérico 1",
+                Email = "cliente1@taller.com",
+                RolId = clienteRole?.Id ?? 0,
+                CreatedAt = DateTime.UtcNow
+            };
+            cliente1.Password = passwordHasher.HashPassword(cliente1, "Cliente123!");
+
+            var cliente2 = new Usuario
+            {
+                Nombre = "Cliente Genérico 2",
+                Email = "cliente2@taller.com",
+                RolId = clienteRole?.Id ?? 0,
+                CreatedAt = DateTime.UtcNow
+            };
+            cliente2.Password = passwordHasher.HashPassword(cliente2, "Cliente123!");
+
+            var cliente3 = new Usuario
+            {
+                Nombre = "Cliente Genérico 3",
+                Email = "cliente3@taller.com",
+                RolId = clienteRole?.Id ?? 0,
+                CreatedAt = DateTime.UtcNow
+            };
+            cliente3.Password = passwordHasher.HashPassword(cliente3, "Cliente123!");
 
             await context.Usuarios.AddRangeAsync(
-                adminUser, mecanicoUser, mecanico2User, recepcionistaUser
+                adminUser, pedroUser, anaUser, juanUser, carlosUser, mariaUser,
+                cliente1, cliente2, cliente3
             );
             await context.SaveChangesAsync();
         }
@@ -195,34 +239,7 @@ public static class SeedDataExtensions
             await context.SaveChangesAsync();
         }
 
-        // Personal (mecánico y recepcionista)
-        if (!await context.Personales.AnyAsync()) {
-            var personal = new List<Domain.Entities.Personal>
-            {
-                new Domain.Entities.Personal
-                {
-                    Nombre = "Pedro",
-                    Apellido = "Mecánico",
-                    Rol = Domain.Enums.Rol.Mecanico,
-                    Email = new Domain.ValueObjects.Email("pmecanico@taller.com"),
-                    Telefono = "3001234567",
-                    Salario = 2500000,
-                    Contrasenia = "Mecanico123!"
-                },
-                new Domain.Entities.Personal
-                {
-                    Nombre = "Ana",
-                    Apellido = "Recepcionista",
-                    Rol = Domain.Enums.Rol.Recepcionista,
-                    Email = new Domain.ValueObjects.Email("arecepcion@taller.com"),
-                    Telefono = "3007654321",
-                    Salario = 2000000,
-                    Contrasenia = "Recepcionista123!"
-                }
-            };
-            await context.Personales.AddRangeAsync(personal);
-            await context.SaveChangesAsync();
-        }
+        // Eliminado: ahora todo personal se inserta como usuario
 
         // Crear repuestos
         if (!await context.Repuestos.AnyAsync()) {
