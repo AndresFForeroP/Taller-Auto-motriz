@@ -161,9 +161,10 @@ Ejecutar Migraciones de EF Core:
 
 Aplica las migraciones para crear el esquema de la base de datos:
 
-dotnet ef database update
+dotnet ef migrations add InitMig -p Infrastructure -s Api -o Data/Migrations
+dotnet ef database update -p Infrastructure -s Api
 
 Restaurar Dependencias y Ejecutar:
 
 dotnet restore
-dotnet run
+dotnet run en la carpeta api
