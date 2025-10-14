@@ -18,7 +18,18 @@ public class UsuariosController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var usuarios = await _context.Usuarios.AsNoTracking().ToListAsync();
+        var usuarios = await _context.Usuarios
+            .Include(u => u.Rol)
+            .AsNoTracking()
+            .Select(u => new Api.DTOs.Usuarios.UsuarioConRolDto
+            {
+                Id = u.Id,
+                Nombre = u.Nombre,
+                Email = u.Email,
+                RolId = u.RolId,
+                RolNombre = u.Rol != null ? u.Rol.Name : null
+            })
+            .ToListAsync();
         return Ok(usuarios);
     }
 }
