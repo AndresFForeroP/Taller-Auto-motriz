@@ -10,26 +10,45 @@
 /workspaces/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.AssemblyInfoInputs.cache
 /workspaces/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.AssemblyInfo.cs
 /workspaces/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.csproj.CoreCompileInputs.cache
+/workspaces/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.sourcelink.json
 /workspaces/taller/Infrastructure/obj/Debug/net9.0/Infrastr.15EFFBFE.Up2Date
 /workspaces/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.dll
 /workspaces/taller/Infrastructure/obj/Debug/net9.0/refint/Infrastructure.dll
 /workspaces/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.pdb
 /workspaces/taller/Infrastructure/obj/Debug/net9.0/ref/Infrastructure.dll
-/workspaces/Taller-Auto-motriz/Infrastructure/bin/Debug/net9.0/Infrastructure.deps.json
-/workspaces/Taller-Auto-motriz/Infrastructure/bin/Debug/net9.0/Infrastructure.dll
-/workspaces/Taller-Auto-motriz/Infrastructure/bin/Debug/net9.0/Infrastructure.pdb
-/workspaces/Taller-Auto-motriz/Infrastructure/bin/Debug/net9.0/Application.dll
-/workspaces/Taller-Auto-motriz/Infrastructure/bin/Debug/net9.0/Domain.dll
-/workspaces/Taller-Auto-motriz/Infrastructure/bin/Debug/net9.0/Domain.pdb
-/workspaces/Taller-Auto-motriz/Infrastructure/bin/Debug/net9.0/Application.pdb
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/Infrastructure.csproj.AssemblyReference.cache
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/Infrastructure.AssemblyInfoInputs.cache
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/Infrastructure.AssemblyInfo.cs
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/Infrastructure.csproj.CoreCompileInputs.cache
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/Infrastructure.sourcelink.json
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/Infrastr.15EFFBFE.Up2Date
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/Infrastructure.dll
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/refint/Infrastructure.dll
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/Infrastructure.pdb
-/workspaces/Taller-Auto-motriz/Infrastructure/obj/Debug/net9.0/ref/Infrastructure.dll
+/home/jm/developnet/taller/Infrastructure/bin/Debug/net9.0/Infrastructure.deps.json
+/home/jm/developnet/taller/Infrastructure/bin/Debug/net9.0/Infrastructure.dll
+/home/jm/developnet/taller/Infrastructure/bin/Debug/net9.0/Infrastructure.pdb
+/home/jm/developnet/taller/Infrastructure/bin/Debug/net9.0/Application.dll
+/home/jm/developnet/taller/Infrastructure/bin/Debug/net9.0/Domain.dll
+/home/jm/developnet/taller/Infrastructure/bin/Debug/net9.0/Domain.pdb
+/home/jm/developnet/taller/Infrastructure/bin/Debug/net9.0/Application.pdb
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.csproj.AssemblyReference.cache
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.AssemblyInfoInputs.cache
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.AssemblyInfo.cs
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.csproj.CoreCompileInputs.cache
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.sourcelink.json
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/Infrastr.15EFFBFE.Up2Date
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.dll
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/refint/Infrastructure.dll
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/Infrastructure.pdb
+/home/jm/developnet/taller/Infrastructure/obj/Debug/net9.0/ref/Infrastructure.dll
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\bin\Debug\net9.0\Infrastructure.deps.json
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\bin\Debug\net9.0\Infrastructure.dll
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\bin\Debug\net9.0\Infrastructure.pdb
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\bin\Debug\net9.0\Application.dll
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\bin\Debug\net9.0\Domain.dll
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\bin\Debug\net9.0\Domain.pdb
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\bin\Debug\net9.0\Application.pdb
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\Infrastructure.csproj.AssemblyReference.cache
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\Infrastructure.AssemblyInfoInputs.cache
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\Infrastructure.AssemblyInfo.cs
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\Infrastructure.csproj.CoreCompileInputs.cache
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\Infrastructure.sourcelink.json
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\Infrastr.15EFFBFE.Up2Date
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\Infrastructure.dll
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\refint\Infrastructure.dll
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\Infrastructure.pdb
+C:\Proyectos visual\Taller-Auto-motriz\Infrastructure\obj\Debug\net9.0\ref\Infrastructure.dll

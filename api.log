@@ -1,0 +1,6 @@
+nohup: no se tendrá en cuenta la entrada
+Usando la configuración de inicio de Api/Properties/launchSettings.json...
+Compilando...
+/home/jm/developnet/taller/Application/Features/Facturas/Queries/FacturasQueryHandlers.cs(43,20): error CS1729: 'PagedResult<Factura>' no contiene un constructor que tome 4 argumentos [/home/jm/developnet/taller/Application/Application.csproj]
+
+No se pudo llevar a cabo la compilación. Corrija los errores de compilación y vuelva a ejecutar el proyecto.
