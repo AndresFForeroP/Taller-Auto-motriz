@@ -1125,36 +1125,35 @@
     ]
   },
   "packageFolders": {
-    "/home/jm/.nuget/packages/": {}
+    "C:\\Users\\user\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/jm/developnet/taller/Infrastructure/Infrastructure.csproj",
+      "projectUniqueName": "C:\\Proyectos visual\\Taller-Auto-motriz\\Infrastructure\\Infrastructure.csproj",
       "projectName": "Infrastructure",
-      "projectPath": "/home/jm/developnet/taller/Infrastructure/Infrastructure.csproj",
-      "packagesPath": "/home/jm/.nuget/packages/",
-      "outputPath": "/home/jm/developnet/taller/Infrastructure/obj/",
+      "projectPath": "C:\\Proyectos visual\\Taller-Auto-motriz\\Infrastructure\\Infrastructure.csproj",
+      "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
+      "outputPath": "C:\\Proyectos visual\\Taller-Auto-motriz\\Infrastructure\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/jm/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
       ],
       "sources": {
-        "/usr/lib/dotnet/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "/home/jm/developnet/taller/Application/Application.csproj": {
-              "projectPath": "/home/jm/developnet/taller/Application/Application.csproj"
+            "C:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj": {
+              "projectPath": "C:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj"
             },
-            "/home/jm/developnet/taller/Domain/Domain.csproj": {
-              "projectPath": "/home/jm/developnet/taller/Domain/Domain.csproj"
+            "C:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj": {
+              "projectPath": "C:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj"
             }
           }
         }
@@ -1169,7 +1168,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.100"
+      "SdkAnalysisLevel": "9.0.300"
     },
     "frameworks": {
       "net9.0": {
@@ -1200,7 +1199,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/9.0.110/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.303/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
