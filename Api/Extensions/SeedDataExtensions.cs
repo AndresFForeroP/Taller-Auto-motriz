@@ -33,9 +33,6 @@ public static class SeedDataExtensions
             var clienteRole = roles.FirstOrDefault(r => r.Name == "Cliente");
             var adminRole = roles.FirstOrDefault(r => r.Name == AutoTallerRoles.Admin);
 
-            var usuarios = new List<Usuario>();
-
-            // Usuarios base
             var adminUser = new Usuario
             {
                 Nombre = "Administrador",
@@ -44,7 +41,6 @@ public static class SeedDataExtensions
                 CreatedAt = DateTime.UtcNow
             };
             adminUser.Password = passwordHasher.HashPassword(adminUser, "Admin123!");
-            usuarios.Add(adminUser);
 
             var pedroUser = new Usuario
             {
@@ -54,7 +50,6 @@ public static class SeedDataExtensions
                 CreatedAt = DateTime.UtcNow
             };
             pedroUser.Password = passwordHasher.HashPassword(pedroUser, "Mecanico123!");
-            usuarios.Add(pedroUser);
 
             var anaUser = new Usuario
             {
@@ -64,7 +59,6 @@ public static class SeedDataExtensions
                 CreatedAt = DateTime.UtcNow
             };
             anaUser.Password = passwordHasher.HashPassword(anaUser, "Recepcionista123!");
-            usuarios.Add(anaUser);
 
             var juanUser = new Usuario
             {
@@ -74,7 +68,6 @@ public static class SeedDataExtensions
                 CreatedAt = DateTime.UtcNow
             };
             juanUser.Password = passwordHasher.HashPassword(juanUser, "Mecanico123!");
-            usuarios.Add(juanUser);
 
             var carlosUser = new Usuario
             {
@@ -84,7 +77,6 @@ public static class SeedDataExtensions
                 CreatedAt = DateTime.UtcNow
             };
             carlosUser.Password = passwordHasher.HashPassword(carlosUser, "Mecanico2023!");
-            usuarios.Add(carlosUser);
 
             var mariaUser = new Usuario
             {
@@ -94,7 +86,6 @@ public static class SeedDataExtensions
                 CreatedAt = DateTime.UtcNow
             };
             mariaUser.Password = passwordHasher.HashPassword(mariaUser, "Recepcionista123!");
-            usuarios.Add(mariaUser);
 
             // Clientes genéricos de prueba
             var cliente1 = new Usuario
@@ -105,7 +96,6 @@ public static class SeedDataExtensions
                 CreatedAt = DateTime.UtcNow
             };
             cliente1.Password = passwordHasher.HashPassword(cliente1, "Cliente123!");
-            usuarios.Add(cliente1);
 
             var cliente2 = new Usuario
             {
@@ -115,7 +105,6 @@ public static class SeedDataExtensions
                 CreatedAt = DateTime.UtcNow
             };
             cliente2.Password = passwordHasher.HashPassword(cliente2, "Cliente123!");
-            usuarios.Add(cliente2);
 
             var cliente3 = new Usuario
             {
@@ -125,24 +114,11 @@ public static class SeedDataExtensions
                 CreatedAt = DateTime.UtcNow
             };
             cliente3.Password = passwordHasher.HashPassword(cliente3, "Cliente123!");
-            usuarios.Add(cliente3);
 
-            // Migrar todos los clientes existentes a usuarios
-            var clientes = await context.Clientes.AsNoTracking().ToListAsync();
-            foreach (var cliente in clientes)
-            {
-                var usuario = new Usuario
-                {
-                    Nombre = $"{cliente.Nombre} {cliente.Apellido}",
-                    Email = cliente.Email.Value,
-                    RolId = clienteRole?.Id ?? 0,
-                    CreatedAt = cliente.FechaRegistro
-                };
-                usuario.Password = passwordHasher.HashPassword(usuario, cliente.Contrasenia ?? "Cliente123!");
-                usuarios.Add(usuario);
-            }
-
-            await context.Usuarios.AddRangeAsync(usuarios);
+            await context.Usuarios.AddRangeAsync(
+                adminUser, pedroUser, anaUser, juanUser, carlosUser, mariaUser,
+                cliente1, cliente2, cliente3
+            );
             await context.SaveChangesAsync();
         }
     }
@@ -295,6 +271,25 @@ public static class SeedDataExtensions
             var clientes = await context.Clientes.ToListAsync();
             var vehiculos = await context.Vehiculos.ToListAsync();
             var personal = await context.Personales.ToListAsync();
+            // Si no hay personal en la base, crear uno por defecto para evitar accesos fuera de rango
+            if (personal.Count == 0)
+            {
+                // Crear un Personal mínimo válido
+                var defaultPersonal = new Domain.Entities.Personal
+                {
+                    Nombre = "Personal por defecto",
+                    Apellido = "Sistema",
+                    Rol = Domain.Enums.Rol.Mecanico,
+                    Email = new Domain.ValueObjects.Email("personal@taller.com"),
+                    Contrasenia = "Mecanico123!",
+                    Telefono = "3000000000",
+                    Salario = 1000000m,
+                    FechaIngreso = DateTime.UtcNow
+                };
+                await context.Personales.AddAsync(defaultPersonal);
+                await context.SaveChangesAsync();
+                personal = await context.Personales.ToListAsync();
+            }
             var ordenes = new List<Domain.Entities.OrdenServicio>();
             for (int i = 0; i < 5; i++)
             {
@@ -366,46 +361,6 @@ public static class SeedDataExtensions
                 MarcaTiempo = DateTime.UtcNow,
                 Detalle = "Creación de cliente de prueba"
             });
-            await context.SaveChangesAsync();
-        }
-
-        // Migrar todos los clientes existentes a usuarios (si no existen ya)
-        // Asegurar que el rol Cliente existe y obtener su Id
-        var clienteRole = await context.Rols.FirstOrDefaultAsync(r => r.Name == "Cliente");
-        if (clienteRole == null)
-        {
-            clienteRole = new Domain.Entities.Auth.Rol
-            {
-                Name = "Cliente",
-                Description = "Cliente del taller",
-                CreatedAt = DateTime.UtcNow
-            };
-            await context.Rols.AddAsync(clienteRole);
-            await context.SaveChangesAsync();
-        }
-        var clienteRoleId = clienteRole.Id;
-        var passwordHasher = serviceProvider.GetRequiredService<Microsoft.AspNetCore.Identity.IPasswordHasher<Domain.Entities.Auth.Usuario>>();
-        var usuariosEmails = await context.Usuarios.Select(u => u.Email).ToListAsync();
-        var clientesParaMigrar = await context.Clientes.AsNoTracking().ToListAsync();
-        var nuevosUsuarios = new List<Domain.Entities.Auth.Usuario>();
-        foreach (var cliente in clientesParaMigrar)
-        {
-            if (!usuariosEmails.Contains(cliente.Email.Value))
-            {
-                var usuario = new Domain.Entities.Auth.Usuario
-                {
-                    Nombre = $"{cliente.Nombre} {cliente.Apellido}",
-                    Email = cliente.Email.Value,
-                    RolId = clienteRoleId,
-                    CreatedAt = cliente.FechaRegistro
-                };
-                usuario.Password = passwordHasher.HashPassword(usuario, cliente.Contrasenia ?? "Cliente123!");
-                nuevosUsuarios.Add(usuario);
-            }
-        }
-        if (nuevosUsuarios.Count > 0)
-        {
-            await context.Usuarios.AddRangeAsync(nuevosUsuarios);
             await context.SaveChangesAsync();
         }
     }

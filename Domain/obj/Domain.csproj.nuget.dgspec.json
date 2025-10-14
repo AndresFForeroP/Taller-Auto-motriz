@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj": {}
+    "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj": {}
   },
   "projects": {
-    "C:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj": {
+    "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj",
+        "projectUniqueName": "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj",
+        "projectPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-        "outputPath": "C:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\obj\\",
+        "outputPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
