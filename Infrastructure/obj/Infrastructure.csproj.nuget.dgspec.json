@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Proyectos visual\\Taller-Auto-motriz\\Infrastructure\\Infrastructure.csproj": {}
+    "/workspaces/Taller-Auto-motriz/Infrastructure/Infrastructure.csproj": {}
   },
   "projects": {
-    "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj": {
+    "/workspaces/Taller-Auto-motriz/Application/Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj",
+        "projectUniqueName": "/workspaces/Taller-Auto-motriz/Application/Application.csproj",
         "projectName": "Application",
-        "projectPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj",
-        "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-        "outputPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\obj\\",
+        "projectPath": "/workspaces/Taller-Auto-motriz/Application/Application.csproj",
+        "packagesPath": "/home/vscode/.nuget/packages/",
+        "outputPath": "/workspaces/Taller-Auto-motriz/Application/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/home/vscode/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -26,8 +26,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj": {
-                "projectPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj"
+              "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj": {
+                "projectPath": "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj"
               }
             }
           }
@@ -81,21 +81,21 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.306/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj": {
+    "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj",
+        "projectUniqueName": "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj",
-        "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-        "outputPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\obj\\",
+        "projectPath": "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj",
+        "packagesPath": "/home/vscode/.nuget/packages/",
+        "outputPath": "/workspaces/Taller-Auto-motriz/Domain/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/home/vscode/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -140,21 +140,21 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.306/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Proyectos visual\\Taller-Auto-motriz\\Infrastructure\\Infrastructure.csproj": {
+    "/workspaces/Taller-Auto-motriz/Infrastructure/Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Proyectos visual\\Taller-Auto-motriz\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "/workspaces/Taller-Auto-motriz/Infrastructure/Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "C:\\Proyectos visual\\Taller-Auto-motriz\\Infrastructure\\Infrastructure.csproj",
-        "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-        "outputPath": "C:\\Proyectos visual\\Taller-Auto-motriz\\Infrastructure\\obj\\",
+        "projectPath": "/workspaces/Taller-Auto-motriz/Infrastructure/Infrastructure.csproj",
+        "packagesPath": "/home/vscode/.nuget/packages/",
+        "outputPath": "/workspaces/Taller-Auto-motriz/Infrastructure/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/home/vscode/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -166,11 +166,11 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj": {
-                "projectPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj"
+              "/workspaces/Taller-Auto-motriz/Application/Application.csproj": {
+                "projectPath": "/workspaces/Taller-Auto-motriz/Application/Application.csproj"
               },
-              "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj": {
-                "projectPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj"
+              "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj": {
+                "projectPath": "/workspaces/Taller-Auto-motriz/Domain/Domain.csproj"
               }
             }
           }
@@ -216,7 +216,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.306/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

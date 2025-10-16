@@ -4035,19 +4035,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\user\\.nuget\\packages\\": {}
+    "/home/vscode/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Proyectos visual\\Taller-Auto-motriz\\Api\\Api.csproj",
+      "projectUniqueName": "/workspaces/Taller-Auto-motriz/Api/Api.csproj",
       "projectName": "Api",
-      "projectPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Api\\Api.csproj",
-      "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-      "outputPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Api\\obj\\",
+      "projectPath": "/workspaces/Taller-Auto-motriz/Api/Api.csproj",
+      "packagesPath": "/home/vscode/.nuget/packages/",
+      "outputPath": "/workspaces/Taller-Auto-motriz/Api/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "/home/vscode/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
@@ -4059,11 +4059,11 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj": {
-              "projectPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj"
+            "/workspaces/Taller-Auto-motriz/Application/Application.csproj": {
+              "projectPath": "/workspaces/Taller-Auto-motriz/Application/Application.csproj"
             },
-            "C:\\Proyectos visual\\Taller-Auto-motriz\\Infrastructure\\Infrastructure.csproj": {
-              "projectPath": "C:\\Proyectos visual\\Taller-Auto-motriz\\Infrastructure\\Infrastructure.csproj"
+            "/workspaces/Taller-Auto-motriz/Infrastructure/Infrastructure.csproj": {
+              "projectPath": "/workspaces/Taller-Auto-motriz/Infrastructure/Infrastructure.csproj"
             }
           }
         }
@@ -4150,7 +4150,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.303/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.306/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
