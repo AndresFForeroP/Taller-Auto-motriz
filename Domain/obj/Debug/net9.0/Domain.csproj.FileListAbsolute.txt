@@ -22,15 +22,27 @@
 /home/jm/developnet/taller/Domain/obj/Debug/net9.0/refint/Domain.dll
 /home/jm/developnet/taller/Domain/obj/Debug/net9.0/Domain.pdb
 /home/jm/developnet/taller/Domain/obj/Debug/net9.0/ref/Domain.dll
-C:\Proyectos visual\Taller-Auto-motriz\Domain\bin\Debug\net9.0\Domain.deps.json
-C:\Proyectos visual\Taller-Auto-motriz\Domain\bin\Debug\net9.0\Domain.dll
-C:\Proyectos visual\Taller-Auto-motriz\Domain\bin\Debug\net9.0\Domain.pdb
-C:\Proyectos visual\Taller-Auto-motriz\Domain\obj\Debug\net9.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
-C:\Proyectos visual\Taller-Auto-motriz\Domain\obj\Debug\net9.0\Domain.AssemblyInfoInputs.cache
-C:\Proyectos visual\Taller-Auto-motriz\Domain\obj\Debug\net9.0\Domain.AssemblyInfo.cs
-C:\Proyectos visual\Taller-Auto-motriz\Domain\obj\Debug\net9.0\Domain.csproj.CoreCompileInputs.cache
-C:\Proyectos visual\Taller-Auto-motriz\Domain\obj\Debug\net9.0\Domain.sourcelink.json
-C:\Proyectos visual\Taller-Auto-motriz\Domain\obj\Debug\net9.0\Domain.dll
-C:\Proyectos visual\Taller-Auto-motriz\Domain\obj\Debug\net9.0\refint\Domain.dll
-C:\Proyectos visual\Taller-Auto-motriz\Domain\obj\Debug\net9.0\Domain.pdb
-C:\Proyectos visual\Taller-Auto-motriz\Domain\obj\Debug\net9.0\ref\Domain.dll
+C:/Proyectos visual/Taller-Auto-motriz/Domain/bin/Debug/net9.0/Domain.deps.json
+C:/Proyectos visual/Taller-Auto-motriz/Domain/bin/Debug/net9.0/Domain.dll
+C:/Proyectos visual/Taller-Auto-motriz/Domain/bin/Debug/net9.0/Domain.pdb
+C:/Proyectos visual/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:/Proyectos visual/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.AssemblyInfoInputs.cache
+C:/Proyectos visual/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.AssemblyInfo.cs
+C:/Proyectos visual/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.csproj.CoreCompileInputs.cache
+C:/Proyectos visual/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.sourcelink.json
+C:/Proyectos visual/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.dll
+C:/Proyectos visual/Taller-Auto-motriz/Domain/obj/Debug/net9.0/refint/Domain.dll
+C:/Proyectos visual/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.pdb
+C:/Proyectos visual/Taller-Auto-motriz/Domain/obj/Debug/net9.0/ref/Domain.dll
+/home/camper/Taller-Auto-motriz/Domain/bin/Debug/net9.0/Domain.deps.json
+/home/camper/Taller-Auto-motriz/Domain/bin/Debug/net9.0/Domain.dll
+/home/camper/Taller-Auto-motriz/Domain/bin/Debug/net9.0/Domain.pdb
+/home/camper/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.GeneratedMSBuildEditorConfig.editorconfig
+/home/camper/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.AssemblyInfoInputs.cache
+/home/camper/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.AssemblyInfo.cs
+/home/camper/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.csproj.CoreCompileInputs.cache
+/home/camper/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.sourcelink.json
+/home/camper/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.dll
+/home/camper/Taller-Auto-motriz/Domain/obj/Debug/net9.0/refint/Domain.dll
+/home/camper/Taller-Auto-motriz/Domain/obj/Debug/net9.0/Domain.pdb
+/home/camper/Taller-Auto-motriz/Domain/obj/Debug/net9.0/ref/Domain.dll

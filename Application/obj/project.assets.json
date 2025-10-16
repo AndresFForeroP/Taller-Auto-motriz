@@ -788,19 +788,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\user\\.nuget\\packages\\": {}
+    "/home/camper/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj",
+      "projectUniqueName": "/home/camper/Taller-Auto-motriz/Application/Application.csproj",
       "projectName": "Application",
-      "projectPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\Application.csproj",
-      "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-      "outputPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Application\\obj\\",
+      "projectPath": "/home/camper/Taller-Auto-motriz/Application/Application.csproj",
+      "packagesPath": "/home/camper/.nuget/packages/",
+      "outputPath": "/home/camper/Taller-Auto-motriz/Application/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "/home/camper/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
@@ -812,8 +812,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj": {
-              "projectPath": "c:\\Proyectos visual\\Taller-Auto-motriz\\Domain\\Domain.csproj"
+            "/home/camper/Taller-Auto-motriz/Domain/Domain.csproj": {
+              "projectPath": "/home/camper/Taller-Auto-motriz/Domain/Domain.csproj"
             }
           }
         }
@@ -828,7 +828,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.300"
+      "SdkAnalysisLevel": "9.0.200"
     },
     "frameworks": {
       "net9.0": {
@@ -867,7 +867,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.303/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.203/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
